@@ -1,0 +1,16 @@
+{
+  "access_id": "U08SPD-20261205-P02",
+  "registration_sha256": "11714d21f6750e9615fd46688e93f8ca735a49ba9059ca70efc47e48295783af",
+  "status": "failed",
+  "recorded_utc": "2026-12-04T18:26:13.577185+00:00",
+  "resources": {
+    "process_wall_seconds": 1.5333001699764282,
+    "gpu": "RTX 4060 Laptop",
+    "batch_size": 2
+  },
+  "wall_sha256": "f191542c17b45257dcc3c65758b678d94bc54d695c93b49cb46f2c360e87ffe3",
+  "exit_code": 1,
+  "metrics": {},
+  "error": "Traceback (most recent call last):\n  File \"/home/xxl/runs/memoir-u08-speed-20261205/runner/evaluate.py\", line 141, in <module>\n    execute(args.batch, args.mode)\n  File \"/home/xxl/runs/memoir-u08-speed-20261205/runner/evaluate.py\", line 68, in execute\n    model, method = original()\n                    ^^^^^^^^^^\n  File \"/home/xxl/runs/memoir-u08-speed-20261205/runner/evaluate.py\", line 38, in original\n    spec.loader.exec_module(module)\n  File \"<frozen importlib._bootstrap_external>\", line 940, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/home/xxl/runs/memoir-world-sampling-20261203/run.py\", line 9, in <module>\n    import torch\n  File \"/home/xxl/projects/duet-vln/.venv/lib/python3.11/site-packages/torch/__init__.py\", line 2475, in <module>\n    from torch import (\n  File \"/home/xxl/projects/duet-vln/.venv/lib/python3.11/site-packages/torch/export/__init__.py\", line 28, in <module>\n    from torch.fx.passes.infra.pass_base import PassResult\n  File \"/home/xxl/projects/duet-vln/.venv/lib/python3.11/site-packages/torch/fx/passes/infra/__init__.py\", line 2, in <module>\n    from . import pass_manager\n  File \"/home/xxl/projects/duet-vln/.venv/lib/python3.11/site-packages/torch/fx/passes/infra/pass_manager.py\", line 4, in <module>\n    from queue import Queue\nImportError: cannot import name 'Queue' from 'queue' (/home/xxl/runs/memoir-u08-speed-20261205/runner/queue.py)",
+  "log_sha256": "433f1d57c0c4abb7bb09afafa05359feee95f9655fa6694b81f6df2bb77e0b90"
+}

@@ -1,0 +1,29 @@
+{
+  "access_id": "U08M-20261204-B2S1",
+  "registration_sha256": "aa3caa96ab43c9672672725512af7c21659a3ca064c0c3b1fdeb427a0d9b80fb",
+  "files": {
+    "predictions.json": "4bbea6d2bd02db4944444ab197c9100af39f5f79de45ff8301c20762c83aa066",
+    "episodes.jsonl": "0971adedd0e6cf8e12d7dec7de5ba8693dcf2381ab35965af6d7715ccc539a81",
+    "metrics.json": "1b3c5dd45fffc0ad200dababc20c4ff10f6dbc686ff65fd1e71bccaf27a131e2",
+    "complete.json": "d2efd6391c2bd199df7a33a2e28e196cc10ba20617a6dc886439679a4fe70b01",
+    "execution.json": "1940c84b1f453fbb1330ad9bab0565c0b25d13da85794c393ec3ebc19e7eb915",
+    "teacher-diagnostic.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "audit_sha256": "b511457e6598184f3a0c62c7f2d4538020792fbc4b4b5acc15356d636e3c642d",
+  "batch_size": 2,
+  "seed": 1,
+  "metrics": {
+    "sr": 77.90549169859514,
+    "oracle_sr": 85.39804171988081,
+    "spl": 73.63136480693733,
+    "nDTW": 79.57739738171368,
+    "SDTW": 71.11526308168737,
+    "CLS": 78.31466324335665,
+    "action_steps": 5.194125159642401,
+    "steps": 5.462324393358876,
+    "lengths": 10.339316571481708,
+    "nav_error": 2.5027427974421177,
+    "oracle_error": 1.40902418824699
+  },
+  "episodes": 2349
+}

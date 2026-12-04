@@ -1,0 +1,15 @@
+{
+  "batch_size": 8,
+  "split": "val_unseen",
+  "mode": "full",
+  "scored_instructions": 2349,
+  "returned_instructions": 2775,
+  "rollout_calls": 500,
+  "setup_seconds": 10.515010964125395,
+  "navigation_seconds": 2740.9339063698426,
+  "scoring_seconds": 0.16682076314464211,
+  "output_seconds": 0.3283247349318117,
+  "elapsed_seconds": 2741.429051867919,
+  "peak_host_rss_mib": 3325.64453125,
+  "peak_reserved_mib": 2774.0
+}

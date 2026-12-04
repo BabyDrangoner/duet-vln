@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "study_id": "arrival-evidence-20261003",
+  "category": "diagnostic_analysis",
+  "budget_id": "memoir-colab-batch-throughput-20261204",
+  "max_accesses": 18,
+  "max_variants": 17,
+  "max_accesses_per_variant": 2,
+  "seeds": [
+    0
+  ],
+  "splits": [
+    "val_unseen"
+  ],
+  "requests": {
+    "S0018": {
+      "category": "diagnostic_analysis",
+      "variant_id": "memoir-colab-throughput-author-b8-20261204",
+      "config_sha256": "7790c00d6143e63d3a489e1ab466e72c4914613684377a73d9b8919e23bf3003",
+      "checkpoint_sha256": "8c91d263e806ca0e478fdb13d0a8489576fd3d4bd82d313de277e87c6dcb109d",
+      "code_sha256": "61906eb1b9dfb4ac74f98c93aa56c9ba6ff3e59a46d60aec1668d117f2541fa8",
+      "purpose": "Measure throughput of frozen author at batch 8, H5/P10, seed 0 on all 2349 val_unseen instructions in one Colab execution. Compare with same-device training-panel B2 and larger-batch timings. Report full-run SR/SPL descriptively without any selection or fitting.",
+      "split": "val_unseen",
+      "seed": 0,
+      "expected_episodes": 2349,
+      "subset": false,
+      "subset_ids": [],
+      "label_use": "analysis",
+      "parameter_fitting_split": "none"
+    }
+  },
+  "transport": {
+    "runner_model": "author",
+    "asset_sha256": {
+      "author_tssm_checkpoint_file_sha256": "8c91d263e806ca0e478fdb13d0a8489576fd3d4bd82d313de277e87c6dcb109d"
+    },
+    "gpu": "Tesla T4",
+    "runtime_id": "GPU-7af2acc8-3bbc-4649-5df6-fa14eaa5dad1",
+    "batch_size": 8,
+    "reference_batch_size": 2,
+    "seed": 0,
+    "horizon": 5,
+    "max_pairs": 10,
+    "split": "val_unseen",
+    "episodes": 2349,
+    "sampling": "native",
+    "historical_reference": null,
+    "bench_identity_file_sha256": "0a07fa5df5dd56662b2677b22dd95939878ec6e1643dc1ce1364e37287a1ccef",
+    "train_comparison_file_sha256": "a0e3fde5a38c16562645ae7b588224313400ce4b24a568208a6857a176e679fc",
+    "training_roster_file_sha256": "9a4fbc0fbc4a67ca4eaadc3547283b05c5681514fc9bac350e243cecdafd4c3b",
+    "trial_result_hashes": {
+      "rep1-b2/result.json": "d416c3e2bb145b096ef0dcd560d49497d91d6ee27980a7ad31b4b78d908ee95d",
+      "rep2-b2/result.json": "354d696e89b3d7261ad9663e98be6ecff4147376848038d5e09a45ed50bf1abf",
+      "rep1-b4/result.json": "035285b6ad3f62dd1a413ba271c307f109eb6f517864534c196b7791fc08ddde",
+      "rep2-b4/result.json": "867a984606013fb402b37a3b022f04136bb3ecb909210e4d91045f1469bc2f6e",
+      "rep1-b8/result.json": "420c8027d3efbf308b1c4805864c1dc77996f8466338d1acfbc1088896c23759",
+      "rep2-b8/result.json": "970c010583b14dc40a692f42686558a864266bada2e11b29d8b51df3468318ee"
+    },
+    "sources": {
+      "batch_eval.py": "30707b064d70cf037ab27a32912974eb27f489e61b9d68b213f5907549c8d1a7",
+      "portable.py": "c3733eab8351a010da40725443963a3e48e3bb2936a9cd9085729f8590049309"
+    },
+    "checkpoint_sha256": "8c91d263e806ca0e478fdb13d0a8489576fd3d4bd82d313de277e87c6dcb109d"
+  },
+  "failed_attempts_consume_budget": true,
+  "reason": "One user-requested full Colab speed measurement using frozen weights; prior cumulative diagnostic usage 17 accesses, 16 variants."
+}

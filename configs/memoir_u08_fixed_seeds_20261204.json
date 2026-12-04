@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "study_id": "arrival-evidence-20261003",
+  "budget_id": "memoir-u08-fixed-seeds-20261204",
+  "category": "confirmatory",
+  "reason": "User requested multiple evaluation seeds at a single batch for U08. Reuse completed seed 0. Register seed 1 and 2 only, with identical weights and batch 2.",
+  "usage_before": {
+    "accesses": 14,
+    "variants": 7
+  },
+  "additional_authorized_accesses": 2,
+  "max_variants": 8,
+  "max_accesses": 16,
+  "max_accesses_per_variant": 2,
+  "seeds": [
+    1,
+    2
+  ],
+  "splits": [
+    "val_unseen"
+  ],
+  "variants": {
+    "memoir-loop-tssm-splguard-native_world_replica_probability_mean_v1-20261204": "5c0bef997aaa57561ba89c98c26fb475d4255cf03e03335f826d1f16c78a9222"
+  },
+  "repeat_requests": {
+    "U08M-20261204-B2S1": {
+      "source_access_id": "SR2-20261204-U08",
+      "seed": 1
+    },
+    "U08M-20261204-B2S2": {
+      "source_access_id": "SR2-20261204-U08",
+      "seed": 2
+    }
+  },
+  "batch_size": 2,
+  "protocol": "outputs/memoir-u08-matrix-20261204/protocol.json",
+  "protocol_sha256": "4743c9a2904778fa92287263fa74e37e2d260a1954ec9586c9176fa30b982a1f"
+}

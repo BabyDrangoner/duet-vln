@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "study_id": "arrival-evidence-20261003",
+  "category": "diagnostic_analysis",
+  "budget_id": "memoir-5079-saved-failure-diagnosis-20261124",
+  "max_accesses": 13,
+  "max_variants": 12,
+  "max_accesses_per_variant": 2,
+  "seeds": [
+    0
+  ],
+  "splits": [
+    "val_unseen"
+  ],
+  "reason": "User requests failure-case categories for saved V0016. Add one CPU-only diagnostic of this fixed checkpoint to the cumulative 12 accesses over 11 variants.",
+  "registered_utc": "2026-11-23T19:12:26.025169+00:00"
+}

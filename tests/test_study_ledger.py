@@ -74,6 +74,31 @@ def test_failed_and_pending_accesses_consume_budget_and_cannot_be_erased(tmp_pat
         ledger.register(**request(access_id="P5", config_sha256="d" * 64))
 
 
+def test_individual_pilot_extension_reserves_one_checkpoint(tmp_path):
+    config = study()
+    extra = request(access_id="P4", checkpoint_sha256="d" * 64)
+    pinned = dict(extra, subset=False, subset_ids=[], label_use="evaluation",
+                  parameter_fitting_split="train_fit")
+    del pinned["access_id"]
+    config["evaluation_protocol"]["single_extra_pilot_accesses"] = {"P4": pinned}
+    ledger = StudyLedger(tmp_path / "ledger.jsonl", config)
+    for i in (1, 2, 3):
+        ledger.register(**request(access_id=f"P{i}"))
+    with pytest.raises(ValueError, match="individually approved"):
+        ledger.register(**dict(extra, checkpoint_sha256="e" * 64))
+    row = ledger.register(**extra)
+    assert row["budget"]["limits"]["max_accesses_per_variant"] == 4
+    assert ledger.register(**extra) == row
+    with pytest.raises(ValueError, match="per-variant access budget"):
+        ledger.register(**dict(extra, access_id="P5"))
+    other = dict(extra, access_id="P6", checkpoint_sha256="f" * 64)
+    config["evaluation_protocol"]["single_extra_pilot_accesses"]["P6"] = dict(
+        pinned, checkpoint_sha256=other["checkpoint_sha256"])
+    assert ledger.register(**other)["budget"]["limits"]["max_accesses_per_variant"] == 5
+    with pytest.raises(ValueError, match="per-variant access budget"):
+        ledger.register(**dict(extra, access_id="P7"))
+
+
 def test_baseline_shares_pilot_limits(tmp_path):
     ledger = StudyLedger(tmp_path / "ledger.jsonl", study())
     ledger.register(**request(category="baseline"))
@@ -182,6 +207,30 @@ def test_invalid_or_leaking_requests_do_not_append(tmp_path, updates, match):
     assert not ledger.path.exists()
 
 
+def test_fixed_full_train_ir2r_access_is_exact_and_shares_pilot_budget(tmp_path):
+    config = study()
+    config["evaluation_protocol"]["pilot_max_variants"] = 1
+    fixed = request(parameter_fitting_split="full_train", label_use="evaluation",
+                    subset=False, subset_ids=[])
+    config["evaluation_protocol"]["fixed_full_train_ir2r_diagnostic"] = {
+        "access_id": fixed["access_id"],
+        "request": {key: value for key, value in fixed.items() if key != "access_id"},
+    }
+    ledger = StudyLedger(tmp_path / "ledger.jsonl", config)
+    for change in ({"access_id": "P2"}, {"checkpoint_sha256": "e" * 64},
+                   {"code_sha256": "e" * 64}, {"parameter_fitting_split": "train_fit"},
+                   {"seed": 1}, {"variant_id": "alternate"}):
+        with pytest.raises(ValueError, match="exact preregistered request"):
+            ledger.register(**dict(fixed, **change))
+    assert not ledger.path.exists()
+    receipt = ledger.register(**fixed)
+    assert receipt["request"]["parameter_fitting_split"] == "full_train"
+    assert ledger.register(**fixed) == receipt
+    with pytest.raises(ValueError, match="variant budget exhausted"):
+        ledger.register(**request(access_id="P2", variant_id="other", config_sha256="e" * 64,
+                                  checkpoint_sha256="f" * 64))
+
+
 def test_subset_identity_cannot_change_between_attempts(tmp_path):
     ledger = StudyLedger(tmp_path / "ledger.jsonl", study())
     fields = request(subset=True, subset_ids=["2_0", "1_0"], expected_episodes=2)
@@ -189,6 +238,69 @@ def test_subset_identity_cannot_change_between_attempts(tmp_path):
     ledger.register(**dict(fields, subset_ids=["1_0", "2_0"]))
     with pytest.raises(ValueError, match="different registration"):
         ledger.register(**dict(fields, subset_ids=["1_0", "3_0"]))
+
+
+def test_two_fixed_full_train_snapshots_cannot_exchange_registrations(tmp_path):
+    config = study()
+    first = request(parameter_fitting_split="full_train", label_use="evaluation",
+                    subset=False, subset_ids=[])
+    second = dict(first, access_id="P2", variant_id="method-two",
+                  config_sha256="d" * 64, checkpoint_sha256="e" * 64)
+    entries = [{"access_id": row["access_id"],
+                "request": {key: value for key, value in row.items() if key != "access_id"}}
+               for row in (first, second)]
+    config["evaluation_protocol"]["fixed_full_train_ir2r_diagnostic"] = entries[0]
+    config["evaluation_protocol"]["fixed_full_train_ir2r_diagnostics"] = entries[1:]
+    ledger = StudyLedger(tmp_path / "ledger.jsonl", config)
+    ledger.register(**first)
+    with pytest.raises(ValueError, match="exact preregistered request"):
+        ledger.register(**dict(second, checkpoint_sha256=first["checkpoint_sha256"]))
+    ledger.register(**second)
+    assert ledger.status()["usage"]["pilot"]["accesses"] == 2
+
+
+def test_frozen_inference_on_previous_full_train_weight_requires_exact_pinned_budget(tmp_path):
+    from vln_improve.protocol import file_sha256
+
+    config = study()
+    old = request(parameter_fitting_split="full_train", label_use="evaluation", subset=False, subset_ids=[])
+    config["evaluation_protocol"]["fixed_full_train_ir2r_diagnostic"] = {
+        "access_id": old["access_id"], "request": {k: v for k, v in old.items() if k != "access_id"}}
+    fields = request(access_id="S1", category="diagnostic_analysis", variant_id="frozen-forecast",
+                     config_sha256="d" * 64, parameter_fitting_split="none", label_use="analysis",
+                     subset=False, subset_ids=[])
+    approved = {k: v for k, v in fields.items() if k != "access_id"}
+    path = budget(tmp_path, "diagnostic_analysis", requests={"S1": approved})
+    config["evaluation_protocol"]["frozen_inference_budget_sha256"] = [file_sha256(path)]
+    ledger = StudyLedger(tmp_path / "ledger.jsonl", config)
+    for diff in ({"checkpoint_sha256": "e" * 64}, {"access_id": "S2"}, {"parameter_fitting_split": "train_fit"}):
+        with pytest.raises(ValueError, match="exact preregistered request"):
+            ledger.register(**dict(fields, budget_path=path, **diff))
+    assert ledger.register(**fields, budget_path=path)["budget_group"] == "diagnostic_analysis"
+    path.write_text(path.read_text() + "\n")
+    with pytest.raises(ValueError, match="exact preregistered request"):
+        ledger.register(**fields, budget_path=path)
+
+
+def test_frozen_subset_trace_requires_pinned_subset_and_explicit_opt_in(tmp_path):
+    from vln_improve.protocol import file_sha256
+
+    config = study()
+    fields = request(access_id="S1", category="diagnostic_analysis", variant_id="frozen-trajectory",
+                     parameter_fitting_split="none", label_use="analysis", expected_episodes=1,
+                     subset=True, subset_ids=["case-A"])
+    approved = {k: v for k, v in fields.items() if k != "access_id"}
+    def pinned(allow):
+        path = budget(tmp_path, "diagnostic_analysis", requests={"S1": approved}, allow_fixed_subset_trace=allow)
+        config["evaluation_protocol"]["frozen_inference_budget_sha256"] = [file_sha256(path)]
+        return StudyLedger(tmp_path / "ledger.jsonl", config), path
+    ledger, path = pinned(False)
+    with pytest.raises(ValueError, match="exact preregistered request"):
+        ledger.register(**fields, budget_path=path)
+    ledger, path = pinned(True)
+    with pytest.raises(ValueError, match="exact preregistered request"):
+        ledger.register(**dict(fields, subset_ids=["case-B"]), budget_path=path)
+    assert ledger.register(**fields, budget_path=path)["request"]["subset_ids"] == ["case-A"]
 
 
 def test_torn_record_and_nonfinite_results_fail_closed(tmp_path):
@@ -257,3 +369,31 @@ def test_cli_registers_actual_config_and_report_hashes(tmp_path):
     result = json.loads(completed.stdout)
     assert result["record"]["report_sha256"] == file_sha256(metrics)
     assert result["status"]["outcomes"] == {"CLI1": "completed"}
+
+
+def test_pinned_seed_repeat_requires_completed_original_and_same_weights(tmp_path):
+    from vln_improve.protocol import file_sha256
+    config = study()
+    source = request(parameter_fitting_split="full_train")
+    pinned = dict(source, subset=False, subset_ids=[], label_use="evaluation")
+    del pinned["access_id"]
+    protocol = config["evaluation_protocol"]
+    protocol["fixed_full_train_ir2r_diagnostics"] = [{"access_id": "P1", "request": pinned}]
+    path = budget(tmp_path, repeat_requests={"C1": {"seed": 1, "source_access_id": "P1"}})
+    protocol["frozen_seed_repeat_budget_sha256"] = [file_sha256(path)]
+    ledger = StudyLedger(tmp_path / "ledger.jsonl", config)
+    ledger.register(**source)
+    repeat = dict(source, access_id="C1", category="confirmatory", seed=1, budget_path=path)
+    with pytest.raises(ValueError, match="completed source access"):
+        ledger.register(**repeat)
+    result = tmp_path / "result.json"
+    result.write_text('{"sr":80}')
+    ledger.finish("P1", status="completed", metrics={"sr": 80}, resources={"seconds": 1},
+                  report_path=result, decision="report")
+    for change in ({"checkpoint_sha256": "d" * 64}, {"parameter_fitting_split": "train_fit"},
+                   {"seed": 2}, {"access_id": "C2"}):
+        with pytest.raises(ValueError, match="completed source access|pinned seed/access ID"):
+            ledger.register(**dict(repeat, **change))
+    first = ledger.register(**repeat)
+    assert ledger.register(**repeat) == first
+    assert ledger.status()["usage"]["confirmatory"]["accesses"] == 1

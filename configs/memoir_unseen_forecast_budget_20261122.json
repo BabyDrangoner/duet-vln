@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "study_id": "arrival-evidence-20261003",
+  "category": "diagnostic_analysis",
+  "budget_id": "memoir-unseen-world-forecast-20261122",
+  "max_variants": 11,
+  "max_accesses": 12,
+  "max_accesses_per_variant": 2,
+  "seeds": [
+    0
+  ],
+  "splits": [
+    "val_unseen"
+  ],
+  "reason": "The user requested the same paired world-model prediction diagnostic on unseen scenes after completing the seen comparison. Add three fixed inference-only accesses to the cumulative 9 diagnostic accesses and 8 variants already consumed. Preserve pilot limits and prior registrations. No reruns budgeted.",
+  "method_configurations": {
+    "S0010": "outputs/memoir-unseen-forecast-20261122/preregister/transformer.json",
+    "S0011": "outputs/memoir-unseen-forecast-20261122/preregister/mamba2.json",
+    "S0012": "outputs/memoir-unseen-forecast-20261122/preregister/hybrid.json"
+  },
+  "requests": {
+    "S0010": {
+      "category": "diagnostic_analysis",
+      "variant_id": "Memoir-transformer-world-forecast-20261122",
+      "config_sha256": "25d57c932e8c924f6bef6a9d257c4883b2d38655f259e935031b7dd0fd4aeee7",
+      "checkpoint_sha256": "8c91d263e806ca0e478fdb13d0a8489576fd3d4bd82d313de277e87c6dcb109d",
+      "code_sha256": "1b6d1c7be9243db6dba8ca0d3e907a674a26e78a88181c532c3b004223e4a212",
+      "purpose": "One frozen transformer forecast evaluation on all official unseen tours, extending the completed seen comparison to unseen scenes; no optimizer or validation-driven tuning.",
+      "split": "val_unseen",
+      "seed": 0,
+      "expected_episodes": 2349,
+      "subset": false,
+      "subset_ids": [],
+      "label_use": "analysis",
+      "parameter_fitting_split": "none"
+    },
+    "S0011": {
+      "category": "diagnostic_analysis",
+      "variant_id": "Memoir-mamba2-world-forecast-20261122",
+      "config_sha256": "026ff1442669631a87c7cdbe7fe92860d39289a3b6642ad798a28dc91369585e",
+      "checkpoint_sha256": "9255be9a8a278709a1aa0aa708ca91a59cd388670433908ada1982553930f800",
+      "code_sha256": "1b6d1c7be9243db6dba8ca0d3e907a674a26e78a88181c532c3b004223e4a212",
+      "purpose": "One frozen mamba2 forecast evaluation on all official unseen tours, extending the completed seen comparison to unseen scenes; no optimizer or validation-driven tuning.",
+      "split": "val_unseen",
+      "seed": 0,
+      "expected_episodes": 2349,
+      "subset": false,
+      "subset_ids": [],
+      "label_use": "analysis",
+      "parameter_fitting_split": "none"
+    },
+    "S0012": {
+      "category": "diagnostic_analysis",
+      "variant_id": "Memoir-hybrid-world-forecast-20261122",
+      "config_sha256": "8e9dce22a984efdbb2dff36adf03747cdf198d57cff8fae871c300d6280bd48f",
+      "checkpoint_sha256": "22c212dcda838d98302b15d875fb53a63fb7857824b23846f62355b41089cdb1",
+      "code_sha256": "1b6d1c7be9243db6dba8ca0d3e907a674a26e78a88181c532c3b004223e4a212",
+      "purpose": "One frozen hybrid forecast evaluation on all official unseen tours, extending the completed seen comparison to unseen scenes; no optimizer or validation-driven tuning.",
+      "split": "val_unseen",
+      "seed": 0,
+      "expected_episodes": 2349,
+      "subset": false,
+      "subset_ids": [],
+      "label_use": "analysis",
+      "parameter_fitting_split": "none"
+    }
+  }
+}

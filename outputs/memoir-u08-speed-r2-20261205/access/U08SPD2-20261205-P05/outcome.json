@@ -1,0 +1,16 @@
+{
+  "access_id": "U08SPD2-20261205-P05",
+  "registration_sha256": "a3f9f03369909707a55a05681f6a270613e1d435fe2e981280a396bb85b86e61",
+  "status": "failed",
+  "recorded_utc": "2026-12-04T18:53:54.539139+00:00",
+  "resources": {
+    "process_wall_seconds": 71.02578166685998,
+    "gpu": "RTX 4060 Laptop",
+    "batch_size": 5
+  },
+  "wall_sha256": "551884cc963d556fae50409786ddb9d9ddd2f650bd7d2381bc6ad3ec9b8a7cdf",
+  "exit_code": -15,
+  "metrics": {},
+  "error": "ecoder.block.2.layer.2.layer_norm.weight', 'prior.transformer.decoder.block.3.layer.0.SelfAttention.k.weight', 'prior.transformer.decoder.block.3.layer.0.SelfAttention.o.weight', 'prior.transformer.decoder.block.3.layer.0.SelfAttention.q.weight', 'prior.transformer.decoder.block.3.layer.0.SelfAttention.v.weight', 'prior.transformer.decoder.block.3.layer.0.layer_norm.weight', 'prior.transformer.decoder.block.3.layer.1.EncDecAttention.k.weight', 'prior.transformer.decoder.block.3.layer.1.EncDecAttention.o.weight', 'prior.transformer.decoder.block.3.layer.1.EncDecAttention.q.weight', 'prior.transformer.decoder.block.3.layer.1.EncDecAttention.v.weight', 'prior.transformer.decoder.block.3.layer.1.layer_norm.weight', 'prior.transformer.decoder.block.3.layer.2.DenseReluDense.wi.weight', 'prior.transformer.decoder.block.3.layer.2.DenseReluDense.wo.weight', 'prior.transformer.decoder.block.3.layer.2.layer_norm.weight', 'prior.transformer.decoder.final_layer_norm.weight', 'sap_router.net.0.bias', 'sap_router.net.0.weight', 'sap_router.net.2.bias', 'sap_router.net.2.weight', 'sap_router.net.3.bias', 'sap_router.net.3.weight', 'to_reward.head.bias', 'to_reward.head.weight', 'to_reward.intermediate.bias', 'to_reward.intermediate.weight', 'to_vis_embed.dense.bias', 'to_vis_embed.dense.weight', 'to_vis_embed.head.bias', 'to_vis_embed.head.weight', 'to_vis_embed.intermediate.bias', 'to_vis_embed.intermediate.weight']\nYou should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.\nOptimizer: adamW\nNAV_PROGRESS {\"completed\": 5, \"expected\": 198}",
+  "log_sha256": "d274c04ee8de3e5988a1535ad0c58f530239c245ff2a10c8bb2ce8f5d5e39fe0"
+}

@@ -52,6 +52,10 @@
     }
   },
   "evaluation_protocol": {
+    "frozen_seed_repeat_budget_sha256": [
+      "643da41841bc4968ba7baacc960da1afb0d26158b1d50893ea727dbf0ff99f18",
+      "3c7ee3d9cfa1f2e23fb8e1f869e5336135a381ebfa64d7b3ecff79496a61cccd"
+    ],
     "version": 2,
     "audit": "docs/protocol_audit_20261003.md",
     "revision_reason": "Full train_dev baseline is near saturation on scenes included in the official base-model training recipe",
@@ -59,13 +63,1565 @@
     "adapter_development_split": "train_dev",
     "unseen_development_split": "val_unseen",
     "unseen_development_label_policy": "analysis and model selection only; no optimizer fitting, training normalization, or supervised cache fitting on validation labels",
-    "pilot_max_variants": 12,
+    "fixed_full_train_ir2r_diagnostic": {
+      "access_id": "V0012",
+      "protocol": "outputs/memoir-ir2r-eval-20261121/protocol.json",
+      "rationale": "User fixed the interim 4060 step before validation for a single independent paper-protocol comparison using the full-training-data recipe. Count this access in the existing pilot pool.",
+      "request": {
+        "category": "pilot",
+        "variant_id": "memoir-mamba2-4x768-fulltrain-ir2r-fixed1245-paper-p10",
+        "config_sha256": "80c4aa266bd0beadf15b015d7de4c2272aad206d726475d6decd6ba9e3469d86",
+        "checkpoint_sha256": "9255be9a8a278709a1aa0aa708ca91a59cd388670433908ada1982553930f800",
+        "code_sha256": "ceb598c3d3f2e47368d9acbe732b2903c7594b530e00062cb7388985474c680a",
+        "purpose": "One-time fixed step 1245 intermediate evaluation on the official IR2R tours at paper P=10 after full training-split fitting. No validation-based selection.",
+        "split": "val_unseen",
+        "seed": 0,
+        "expected_episodes": 2349,
+        "subset": false,
+        "subset_ids": [],
+        "label_use": "evaluation",
+        "parameter_fitting_split": "full_train"
+      }
+    },
+    "fixed_full_train_ir2r_diagnostics": [
+      {
+        "access_id": "V0017",
+        "protocol": "outputs/memoir-4060-final-ir2r-10103/protocol.json",
+        "protocol_sha256": "430de0c0494a3a2e6b84ec5698bb0de9ca9c9521fa51c4e98668fa08ac1dc00f",
+        "rationale": "Same training run and method settings as V0013. Reuse its existing method configuration identity and charge another access for the terminal weights. Pin the new checkpoint-specific protocol separately.",
+        "request": {
+          "category": "pilot",
+          "checkpoint_sha256": "a3b8ee13af26a2b0d4d226c1669ea13782b59903cbb6561c5c7a667154734294",
+          "code_sha256": "f2e98f387ae4c924b55b278cca5f29bfe483d638afafcc3a93fa35f573c396b6",
+          "config_sha256": "a69649d7f49aba1fa4790f2b048cee69ce8432dcb8293ceab5f36b31ba5880ae",
+          "expected_episodes": 2349,
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train",
+          "purpose": "Evaluate the predetermined terminal update 10103 of the same 4060 full-training run on both official IR2R tour splits, seed 0, paper P=10. Final checkpoint fixed by the tour-boundary stopping rule.",
+          "seed": 0,
+          "split": "val_unseen",
+          "subset": false,
+          "subset_ids": [],
+          "variant_id": "memoir-mamba2-4x768-fulltrain-ir2r-fixed7661-paper-p10"
+        }
+      },
+      {
+        "access_id": "V0013",
+        "protocol": "outputs/memoir-ir2r-eval-20261123/protocol.json",
+        "rationale": "Fixed latest 4060 checkpoint before official split inference as requested. Count this access against the same pilot pool.",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-mamba2-4x768-fulltrain-ir2r-fixed7661-paper-p10",
+          "config_sha256": "a69649d7f49aba1fa4790f2b048cee69ce8432dcb8293ceab5f36b31ba5880ae",
+          "checkpoint_sha256": "18f8f1cf5d73b2c718c3a2ce8124aa4e473c55f26add4922d4ffa8adb18fc783",
+          "code_sha256": "ffe0497b18472388e012b2d7f071e03bfa92fe77074450a210f69eebc7c680e3",
+          "purpose": "Evaluate the fixed latest 4060 full-train navigation checkpoint at step 7661 once on the official IR2R tours, with the same paper P=10 protocol and seed as the earlier fixed step 1245 evaluation.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        }
+      },
+      {
+        "access_id": "V0024",
+        "protocol": "outputs/memoir-author-nav-pretrain-world-20261124/method.json",
+        "protocol_sha256": "24e802fc1e9fb578dd2542fb842c2a9b9369176ab283837dfa9a13e66eb5283b",
+        "rationale": "User explicitly requests replacing the original WM with the pure-pretraining-only Hybrid model and testing both full official splits on RTX4060. Scope is this exact fixed no-adaptation transplant and seed.",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-author-ir2r-pretrain5000-hybrid-world-p10-h5",
+          "config_sha256": "24e802fc1e9fb578dd2542fb842c2a9b9369176ab283837dfa9a13e66eb5283b",
+          "checkpoint_sha256": "09b036200f63860cf0201ae07e76d5d338fd83a0a1f562b4f1f90a49c69c21d1",
+          "code_sha256": "22eac1d31febcddd089c97db13f8e2b23cac0b3f7acbeef4c01bc2659734318b",
+          "purpose": "One fixed zero-shot complete world-model transplant: retain author-released IR2R navigation policy/encoders and replace every world-model module with Hybrid pretraining step 5000 weights, with no IR2R post-training of the donor and no optimizer fitting in this experiment. Full official seen then unseen IR2R navigation, H=5, P=10, batch=4, seed=0, on RTX4060. Report regardless of score; no tuning, checkpoint selection, extra seed or rerun.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        }
+      },
+      {
+        "access_id": "FT20261126-01",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-hybrid-3mamba2-1attention-fulltrain-ir2r-10000-authorselect-20261126",
+          "config_sha256": "0abac07d1219abb26c68ec5394c095b0ef1f6365245627c2fc8502bf905e85ac",
+          "checkpoint_sha256": "c31b441d4ad2fe29d0e8775eb2ee2b74a75b6175171d26a0642fce97b64e3774",
+          "code_sha256": "5fcdba65d003d2bd4614332e97331966875f8f6ca0305b0ec064a1925c58afa5",
+          "purpose": "Bounded full-train Hybrid selection attempt 1/20, update 515; run 6c40480239679203646773e6b6a3c1fba08dbef50874d64e1ba48ebfda3b2a1a; request c43e71d09370460e806245d7c6c1191c; complete unseen H5 P20 seed0.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "protocol": "outputs/memoir-hybrid-fulltrain-colab-20261126/method-config.json",
+        "purpose": "Actual checkpoint binding under the previously approved 20-attempt run"
+      },
+      {
+        "access_id": "FT20261126-02",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-hybrid-3mamba2-1attention-fulltrain-ir2r-10000-4060-20261127",
+          "config_sha256": "bffe795e11b83e52a5fcbee514b358f5d9f1739b3786f2d31be5e0f347879d6b",
+          "checkpoint_sha256": "d39c2832126cbe0611500c581f3da791d91e5f9a69bbf07f0b8960649fa75845",
+          "code_sha256": "92b720d0baf88aa06a7d3b1e6c281fac49ae3a95cf8a9c3c5971a46ce7a274a1",
+          "purpose": "Migrated full-train Hybrid selection attempt 1/19; shared family attempt 2/20, update 1004; run dad3d692e294ce89a79e79638811963a1c446b5804752e8da27378a04c270cd8; request fb996a14cab749da82ab544b7a43172c; complete unseen H5 P20 seed0.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "protocol": "outputs/memoir-hybrid-fulltrain-4060-20261127/method-config.json",
+        "purpose": "Actual checkpoint binding under the migrated shared 20-attempt family; FT01 remains charged"
+      },
+      {
+        "access_id": "FT20261126-03",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-hybrid-3mamba2-1attention-fulltrain-ir2r-10000-4060-20261127",
+          "config_sha256": "bffe795e11b83e52a5fcbee514b358f5d9f1739b3786f2d31be5e0f347879d6b",
+          "checkpoint_sha256": "975cb85a58e550b6bdb504814b4b2ba895314327b32d37ed662ed9ad2255db10",
+          "code_sha256": "92b720d0baf88aa06a7d3b1e6c281fac49ae3a95cf8a9c3c5971a46ce7a274a1",
+          "purpose": "Migrated full-train Hybrid selection attempt 2/19; shared family attempt 3/20, update 1528; run dad3d692e294ce89a79e79638811963a1c446b5804752e8da27378a04c270cd8; request 7d0a466f6d434c31a53a029165ba5957; complete unseen H5 P20 seed0.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "protocol": "outputs/memoir-hybrid-fulltrain-4060-20261127/method-config.json",
+        "purpose": "Actual checkpoint binding under the migrated shared 20-attempt family; FT01 remains charged"
+      },
+      {
+        "access_id": "FT20261126-04",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-hybrid-3mamba2-1attention-fulltrain-ir2r-10000-4060-20261127",
+          "config_sha256": "bffe795e11b83e52a5fcbee514b358f5d9f1739b3786f2d31be5e0f347879d6b",
+          "checkpoint_sha256": "1d646dd89cfdc9d986cd37f7bb1d1d8e61292441211523a04f0c97951da68601",
+          "code_sha256": "92b720d0baf88aa06a7d3b1e6c281fac49ae3a95cf8a9c3c5971a46ce7a274a1",
+          "purpose": "Migrated full-train Hybrid selection attempt 3/19; shared family attempt 4/20, update 2081; run dad3d692e294ce89a79e79638811963a1c446b5804752e8da27378a04c270cd8; request 0454ee8d6c724ef493f15de0b4976675; complete unseen H5 P20 seed0.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "protocol": "outputs/memoir-hybrid-fulltrain-4060-20261127/method-config.json",
+        "purpose": "Actual checkpoint binding under the migrated shared 20-attempt family; FT01 remains charged"
+      },
+      {
+        "access_id": "LP20261128-01",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-loop-r2-pretrain-author-policy-unseen-sr-20261128",
+          "config_sha256": "9fa6c75757aaffc1ed77f966882258ea448c087e6f00701ab1d36a6a7ccdf84b",
+          "checkpoint_sha256": "68bb107cf46eba72e35327b33fc4432e0c619d580cb48588535a905d3acab6bc",
+          "code_sha256": "838524b7947083ea2708ee36c12793aa1aa3533189d4e951673e812d5e99c275",
+          "purpose": "Original delegated Loop pure-pretraining stage 1000; author IR2R9501 policy/encoders, H5 P10 batch4 seed0 full val_unseen. SR checkpoint selection. Remote started before inference; later canonical reconciliation only, no rerun.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "delegated_authorization_id": "memoir-loop-pretrain-4060-20261128",
+        "remote_started_sha256": "b50b938df5dbde031efd2722fba12d875b5d583ed4636c892b5b874a26930f9d"
+      },
+      {
+        "access_id": "LP20261128-02",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-loop-r2-pretrain-author-policy-unseen-sr-20261128",
+          "config_sha256": "9fa6c75757aaffc1ed77f966882258ea448c087e6f00701ab1d36a6a7ccdf84b",
+          "checkpoint_sha256": "53ac8bad8aa64497abe4800efac1e15bc59d5cd17692b0a7dd9576f38618a2b4",
+          "code_sha256": "838524b7947083ea2708ee36c12793aa1aa3533189d4e951673e812d5e99c275",
+          "purpose": "Original delegated Loop pure-pretraining stage 2000; author IR2R9501 policy/encoders, H5 P10 batch4 seed0 full val_unseen. SR checkpoint selection. Remote started before inference; later canonical reconciliation only, no rerun.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "delegated_authorization_id": "memoir-loop-pretrain-4060-20261128",
+        "remote_started_sha256": "6d218c0a8f376262f8f937c2ca3bd913cf7e7cafef81165ef5c6efa7c189765a"
+      },
+      {
+        "access_id": "LP20261128-03",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-loop-r2-pretrain-author-policy-unseen-sr-20261128",
+          "config_sha256": "9fa6c75757aaffc1ed77f966882258ea448c087e6f00701ab1d36a6a7ccdf84b",
+          "checkpoint_sha256": "ba0d7684480a73929ac935f0cc405d02a07999b897cffb1a1491d735f71a48e2",
+          "code_sha256": "838524b7947083ea2708ee36c12793aa1aa3533189d4e951673e812d5e99c275",
+          "purpose": "Original delegated Loop pure-pretraining stage 3000; author IR2R9501 policy/encoders, H5 P10 batch4 seed0 full val_unseen. SR checkpoint selection. Remote started before inference; later canonical reconciliation only, no rerun.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "delegated_authorization_id": "memoir-loop-pretrain-4060-20261128",
+        "remote_started_sha256": "3d092657b05669c70071ec819fb06e3ca9144138157bd40d32b480204feec5c4"
+      },
+      {
+        "access_id": "LP20261128-04",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-loop-r2-pretrain-author-policy-unseen-sr-20261128",
+          "config_sha256": "9fa6c75757aaffc1ed77f966882258ea448c087e6f00701ab1d36a6a7ccdf84b",
+          "checkpoint_sha256": "f7720c67ec3d1e6f03bed15fb84ddaa0acf795cc321681adb13c0a5738bce6fa",
+          "code_sha256": "838524b7947083ea2708ee36c12793aa1aa3533189d4e951673e812d5e99c275",
+          "purpose": "Original delegated Loop pure-pretraining stage 4000; author IR2R9501 policy/encoders, H5 P10 batch4 seed0 full val_unseen. SR checkpoint selection. Remote started before inference; later canonical reconciliation only, no rerun.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "delegated_authorization_id": "memoir-loop-pretrain-4060-20261128",
+        "remote_started_sha256": "fa5dba9d9ff2b711777f4b954a2243f630a8944c7b0715dabf7481c499514454"
+      },
+      {
+        "access_id": "LP20261128-05",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-loop-r2-pretrain-author-policy-unseen-sr-20261128",
+          "config_sha256": "9fa6c75757aaffc1ed77f966882258ea448c087e6f00701ab1d36a6a7ccdf84b",
+          "checkpoint_sha256": "a21ffca69b942645fe8b94bde183231f4c0670c27df23ad1534ce9afb5be47fa",
+          "code_sha256": "838524b7947083ea2708ee36c12793aa1aa3533189d4e951673e812d5e99c275",
+          "purpose": "Original delegated Loop pure-pretraining stage 5000; author IR2R9501 policy/encoders, H5 P10 batch4 seed0 full val_unseen. SR checkpoint selection. Remote started before inference; later canonical reconciliation only, no rerun.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "delegated_authorization_id": "memoir-loop-pretrain-4060-20261128",
+        "remote_started_sha256": "e702f2d102f1aa4b721b95a80a93f413460957b2c1b4def3c9e1375945d1b169"
+      },
+      {
+        "access_id": "LPR20261129-U01",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-loop-r2-pretrain-author-policy-unseen-sr-20261128",
+          "config_sha256": "9fa6c75757aaffc1ed77f966882258ea448c087e6f00701ab1d36a6a7ccdf84b",
+          "checkpoint_sha256": "1befbb108d60925ce46890a66ded185161706565f304a5ef80dad8f86e7178ee",
+          "code_sha256": "4c4568a331f14de3461213e9f1fd7c5876cdde6899325d15553081bc02e81f97",
+          "purpose": "Explicitly authorized independent repeat of the already selected pure Loop pretraining step3000 plus author IR2R9501 policy/encoders; full val_unseen H5 P10 batch4 seed0. Sixth charged access for the same variant, no further checkpoint selection or fitting. Original five scores remain intact.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "authorization_id": "memoir-loop-best3000-retest-20261129",
+        "protocol_file_sha256": "3488b264f9485b3413c544f9f2928ed03c37d5dbf89225ddc6378c7fd62d809b"
+      },
+      {
+        "access_id": "M76820261129-U01",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-author-ir2r-pretrain-mamba2-4x768-p10-h5",
+          "config_sha256": "f4354cc99353e9c4a9e7f7355a8cd18157a0dd7ecdb1e7cc5df9b30e81ab7947",
+          "checkpoint_sha256": "f058b8906e73b3b06769728de1c5d81f555b6b5d2c6185fda26199384a3e7118",
+          "code_sha256": "6bffd84ede6e1773b272fd16658dadb3c29e3a61d1bf17837d33618054f9775c",
+          "purpose": "Evaluate the fixed 4x768 Mamba-2 pure pretraining world model from step 5000 (fixed final step before navigation training) with the author IR2R epoch 9501 policy and encoders. H5 P10 seed 0 batch 4, full author tour coverage on RTX 4060. Report both splits; no navigation fitting, validation-based checkpoint selection or additional passes.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "authorization_id": "memoir-author-nav-pretrain-4x768-20261129",
+        "protocol_file_sha256": "f4354cc99353e9c4a9e7f7355a8cd18157a0dd7ecdb1e7cc5df9b30e81ab7947"
+      },
+      {
+        "access_id": "STOP20261203-U01",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-loop6004-fulltrain-stop-residual-20261203",
+          "config_sha256": "f8ab1f4b57c2f5511af25b84d320f80a060f14920ea1df3148cb9244cad60331",
+          "checkpoint_sha256": "55ecffba35d4cb3807037494d11b57ca13c171f4514f225fdc1d88c21ca0443d",
+          "code_sha256": "f90e1fbc6ba2874c7f684256f83e44ba976325476c48dffa8299c0333acf1913",
+          "purpose": "Fit only a bounded STOP correction using all official IR2R training scenes and tour instructions. Evaluate the final fixed adapter using the full val_unseen split on the RTX 4060. Final predetermined epoch, no validation-based tuning or checkpoint selection.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "remote_registration_sha256": "17c9b147d42f322cc002600f60ee78c4c64e45bc7e8052b922ea92dbdc4309b7",
+        "delegated_authorization_id": "memoir-loop-stop-fulltrain-20261203",
+        "base_checkpoint_sha256": "0ff58edfc78023b68f7ebb785113d987d2ea1e1ff4a99ab920eeb5d33b0a8658"
+      },
+      {
+        "access_id": "STOP20261203-U02",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-loop6004-fulltrain-stop-residual-e16-20261203",
+          "config_sha256": "beea07b4007dfb9a8bacca1fed487f0be73c24bd145f1b5d111b29d4fff2c925",
+          "checkpoint_sha256": "bedba37d14b0d0c251ff1f64387d5724af95f106e1d98f20fdfd36b42ebb273d",
+          "code_sha256": "95f712d79d0e7d2a134af5108de7cd7013a95994b9049e19deff937ce0cb74e5",
+          "purpose": "Continue the same small STOP adapter from epoch 8 on the complete original training data, and assess further navigation improvement using the previously specified full val_unseen protocol. Predetermined epoch 16 after eight more epochs with frozen training protocol; one seed-0 trial. Compare to the completed epoch-8 run and preserve both results.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "remote_registration_sha256": "a28f46836246e5785209a399aa4f7a3f5f253bb2f5bd0843b70809ca4a1816bb",
+        "delegated_authorization_id": "memoir-loop-stop-e16-20261203",
+        "base_checkpoint_sha256": "0ff58edfc78023b68f7ebb785113d987d2ea1e1ff4a99ab920eeb5d33b0a8658"
+      },
+      {
+        "access_id": "SR2-20261203-U01",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-loop6004-sr2-guarded-mean-0p5-20261203",
+          "config_sha256": "41014796e2af856c0649634128b73b953d1c5d88c7e822754486986b6f2588da",
+          "checkpoint_sha256": "955be0fdd08b06474eb6a2cb230d9d69b3ba92c382dfbaa5134291a1f8923526",
+          "code_sha256": "42f3efb4414cb375f057a5c59e565c59fcb1cbb09e5c76330cf61efedca90818",
+          "purpose": "One fixed full val_unseen navigation on the selected train-side method to measure the requested +2 pp SR over Loop 6004+E8.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "protocol": "outputs/memoir-loop-sr2-20261203/access/SR2-20261203-U01/method.json",
+        "base_tensor_sha256": "1d61693c0732db6b09f4223f1b426f128edde8b74bd99aa5f2393de93a039de6"
+      },
+      {
+        "access_id": "SR2-20261203-U02",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-loop6004-e8-native-author-move50-20261203",
+          "config_sha256": "c6823ce6474a9699bbf3fc34de76b3dda13d204f3d0460b4118c15ddbf2c3654",
+          "checkpoint_sha256": "55ecffba35d4cb3807037494d11b57ca13c171f4514f225fdc1d88c21ca0443d",
+          "code_sha256": "64890b0ab471b7afe70e886f8d9fd6ec38d11a28cd0f529495b7f0ebb328a8e1",
+          "purpose": "Assess a frozen MOVE-only intervention against E8 on full val_unseen. Success requires at least 1878 of 2349 episodes. One seed-0 evaluation with no additional fitting.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "protocol": "outputs/memoir-loop-sr2-moveonly-20261203/access/SR2-20261203-U02/method.json",
+        "base_tensor_sha256": "1d61693c0732db6b09f4223f1b426f128edde8b74bd99aa5f2393de93a039de6"
+      },
+      {
+        "access_id": "SR2-20261203-U03",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-loop6004-e8-author9501-fullpolicy-coupled50-20261203",
+          "config_sha256": "9ad08967cd68aadc6bbbf87f74934296ff8a244b7a1eadbd0f05187dfa402107",
+          "checkpoint_sha256": "c8a1ad600fbdd39821c900d57b584e6f80af6a2833d508f9a82758f162a89a19",
+          "code_sha256": "da7c661057c01371142d2a5bfab2cc031cff052e4381e8b7077a53bb870dc5f8",
+          "purpose": "Measure a frozen equal-weight full-policy ensemble on all 2349 val_unseen instructions. A gain of two absolute SR points requires at least 1878 successes versus E8.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "protocol": "outputs/memoir-dual-world-pilot-20261203/access/SR2-20261203-U03/method.json",
+        "base_tensor_sha256": "1d61693c0732db6b09f4223f1b426f128edde8b74bd99aa5f2393de93a039de6"
+      },
+      {
+        "access_id": "SR2-20261203-U04",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-loop6004-e8-author9501-fullpolicy-overlap50-20261203",
+          "config_sha256": "874c2ebdea9c30d799e7b6a4ea8b983a39811820f28baa6357eab8f9555e0f50",
+          "checkpoint_sha256": "c8a1ad600fbdd39821c900d57b584e6f80af6a2833d508f9a82758f162a89a19",
+          "code_sha256": "0552edd5b32ebea4032fbb1074c510c7a96c641ad595ea2313d52d576511a7c6",
+          "purpose": "Measure the predefined partial-menu, equal-weight full-policy ensemble on all 2349 val_unseen instructions. A gain of two absolute SR points requires at least 1878 successes versus E8.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "protocol": "outputs/memoir-dual-world-overlap-20261203/access/SR2-20261203-U04/method.json",
+        "base_tensor_sha256": "1d61693c0732db6b09f4223f1b426f128edde8b74bd99aa5f2393de93a039de6"
+      },
+      {
+        "access_id": "SR2-20261203-U05",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-loop6004-e8-author9501-fullpolicy-stopconfirm50-20261203",
+          "config_sha256": "c4dd2e242cf739cfb6410c48f087cce29ea818f2e404feb6affe001da34ac503",
+          "checkpoint_sha256": "c8a1ad600fbdd39821c900d57b584e6f80af6a2833d508f9a82758f162a89a19",
+          "code_sha256": "62dd35d8e910acc837af94ca979b0508812c8672b0724ed3a1c393c288619f9b",
+          "purpose": "Measure a single physically charged verification MOVE on disagreement at a voluntary U03 STOP, on all 2349 val_unseen instructions. A gain of two absolute SR points requires at least 1878 successes versus E8.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "protocol": "outputs/memoir-dual-world-stopconfirm-20261203/access/SR2-20261203-U05/method.json",
+        "base_tensor_sha256": "1d61693c0732db6b09f4223f1b426f128edde8b74bd99aa5f2393de93a039de6"
+      },
+      {
+        "access_id": "SR2-20261203-U06",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-loop6004-e8-author9501-firsthop-equalmove-20261203",
+          "config_sha256": "11ea2f68b2dad7311d24045115796c9de15473a98331517f2f53a6bab5fc6cf6",
+          "checkpoint_sha256": "c8a1ad600fbdd39821c900d57b584e6f80af6a2833d508f9a82758f162a89a19",
+          "code_sha256": "7bdd0e1d0dd92ed1555d7432a556f72a214d7a7dea9f7622ef445f74d675d204",
+          "purpose": "Measure the predefined first-direction MOVE vote on partial legal menus on all 2349 val_unseen instructions. A gain of two absolute SR points requires at least 1878 successes versus E8.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "protocol": "outputs/memoir-dual-world-firsthop-20261203/access/SR2-20261203-U06/method.json",
+        "base_tensor_sha256": "1d61693c0732db6b09f4223f1b426f128edde8b74bd99aa5f2393de93a039de6"
+      },
+      {
+        "access_id": "SR2-20261204-U07",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-loop6004-e8-author9501-dual_paid_terminal_fork_replay_v1_sr_priority-20261204",
+          "config_sha256": "635a9459b0e23d2af6c7618f619f8eec458121047794d667037c4747f0481f19",
+          "checkpoint_sha256": "2dbad27201623ba611ebd0531a4dc2d48cb13b049ab168dcba1b51b4ac793f9d",
+          "code_sha256": "fd4a3e3668c5eb1fe0767d589d5d3d3e9025a7885d5eed5fccf51476a10cb86c",
+          "purpose": "Single full validation of the preselected dual_paid_terminal_fork_replay_v1_sr_priority inference policy. Target 1878/2349.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "protocol": "outputs/memoir-sr2-followup-20261204/access/SR2-20261204-U07/method.json",
+        "base_tensor_sha256": "1d61693c0732db6b09f4223f1b426f128edde8b74bd99aa5f2393de93a039de6"
+      },
+      {
+        "access_id": "SR2-20261204-U08",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-loop-tssm-splguard-native_world_replica_probability_mean_v1-20261204",
+          "config_sha256": "5c0bef997aaa57561ba89c98c26fb475d4255cf03e03335f826d1f16c78a9222",
+          "checkpoint_sha256": "c8a1ad600fbdd39821c900d57b584e6f80af6a2833d508f9a82758f162a89a19",
+          "code_sha256": "d6f1aa4276a0f829908e754f70d4c4e20ed9f7a8d59feb4ab278df59e4dda3ee",
+          "purpose": "One full seed-0 development validation with jointly specified SR and SPL targets.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "protocol": "outputs/memoir-spl-budget-20261204/full/access/SR2-20261204-U08/method.json",
+        "base_tensor_sha256": "1d61693c0732db6b09f4223f1b426f128edde8b74bd99aa5f2393de93a039de6"
+      }
+    ],
+    "frozen_inference_budget_sha256": [
+      "fef281a7ce8cbfed95ed0f51c37e7d4b492d6dd63c9d2980b360945c2b8057ac",
+      "6320a41ee4798f45f054e489b0e6de96711d01c70617476db8e84631e6bbb854",
+      "764ae8bea778cb430aced4bf707d7a938253fe39677c8f8e3f31223727a83d7c",
+      "57cffdd23af5b6be70c37f4fb4ab3a7b38b86ca7bfc7974e1d3a60749b8e46a1",
+      "67bd4e9a29bc8ed89ea2d372fe416f263b19a57d6ad1d07e88cecd30ea26c923",
+      "78844b39dd1925395b0ecd264c188fa9723218b99d5c1c1fd46b40f586bf15be"
+    ],
+    "single_extra_pilot_accesses": {
+      "V0019": {
+        "category": "pilot",
+        "variant_id": "memoir-hybrid-3mamba2-1attention-trainfit-ir2r-paper-p10",
+        "config_sha256": "33dbff0a5aaad4166bcf4ac21ef170d3b323304925468071e85afef2fb83866e",
+        "checkpoint_sha256": "1455aee585f7e89ad5be4de30079214f83a2c269f6d2a320da81f8107fcdecfe",
+        "code_sha256": "ab4d14745bf6fc2752160e13ed17829491d15b3863def9851ac99f9039669c05",
+        "purpose": "Single seed-0 full IR2R validation for the user-specified stopped step 7640 on the RTX 4060, compared with completed steps 5079 and 6768 at P=10.",
+        "split": "val_unseen",
+        "seed": 0,
+        "expected_episodes": 2349,
+        "subset": false,
+        "subset_ids": [],
+        "label_use": "evaluation",
+        "parameter_fitting_split": "train_fit"
+      },
+      "V0018": {
+        "category": "pilot",
+        "variant_id": "memoir-hybrid-3mamba2-1attention-trainfit-ir2r-paper-p10",
+        "config_sha256": "33dbff0a5aaad4166bcf4ac21ef170d3b323304925468071e85afef2fb83866e",
+        "checkpoint_sha256": "13604c5e29857bf18d7e0d763c3270e96c339d176ed62961fcf12ad9040fd2a9",
+        "code_sha256": "32c1932a5b95b39e4b0ac0ee00af00702256e59b9c2c29c79bce5931825ae03c",
+        "purpose": "One additional complete val_unseen access explicitly approved for the fixed latest exported hybrid checkpoint at step 6768, seed 0 and paper P=10 on RTX 4060; compare against the preceding evaluations.",
+        "split": "val_unseen",
+        "seed": 0,
+        "expected_episodes": 2349,
+        "subset": false,
+        "subset_ids": [],
+        "label_use": "evaluation",
+        "parameter_fitting_split": "train_fit"
+      },
+      "LP20261128-04": {
+        "category": "pilot",
+        "variant_id": "memoir-loop-r2-pretrain-author-policy-unseen-sr-20261128",
+        "config_sha256": "9fa6c75757aaffc1ed77f966882258ea448c087e6f00701ab1d36a6a7ccdf84b",
+        "checkpoint_sha256": "f7720c67ec3d1e6f03bed15fb84ddaa0acf795cc321681adb13c0a5738bce6fa",
+        "code_sha256": "838524b7947083ea2708ee36c12793aa1aa3533189d4e951673e812d5e99c275",
+        "purpose": "Original delegated Loop pure-pretraining stage 4000; author IR2R9501 policy/encoders, H5 P10 batch4 seed0 full val_unseen. SR checkpoint selection. Remote started before inference; later canonical reconciliation only, no rerun.",
+        "split": "val_unseen",
+        "seed": 0,
+        "expected_episodes": 2349,
+        "subset": false,
+        "subset_ids": [],
+        "label_use": "evaluation",
+        "parameter_fitting_split": "full_train"
+      },
+      "LP20261128-05": {
+        "category": "pilot",
+        "variant_id": "memoir-loop-r2-pretrain-author-policy-unseen-sr-20261128",
+        "config_sha256": "9fa6c75757aaffc1ed77f966882258ea448c087e6f00701ab1d36a6a7ccdf84b",
+        "checkpoint_sha256": "a21ffca69b942645fe8b94bde183231f4c0670c27df23ad1534ce9afb5be47fa",
+        "code_sha256": "838524b7947083ea2708ee36c12793aa1aa3533189d4e951673e812d5e99c275",
+        "purpose": "Original delegated Loop pure-pretraining stage 5000; author IR2R9501 policy/encoders, H5 P10 batch4 seed0 full val_unseen. SR checkpoint selection. Remote started before inference; later canonical reconciliation only, no rerun.",
+        "split": "val_unseen",
+        "seed": 0,
+        "expected_episodes": 2349,
+        "subset": false,
+        "subset_ids": [],
+        "label_use": "evaluation",
+        "parameter_fitting_split": "full_train"
+      },
+      "LPR20261129-U01": {
+        "category": "pilot",
+        "variant_id": "memoir-loop-r2-pretrain-author-policy-unseen-sr-20261128",
+        "config_sha256": "9fa6c75757aaffc1ed77f966882258ea448c087e6f00701ab1d36a6a7ccdf84b",
+        "checkpoint_sha256": "1befbb108d60925ce46890a66ded185161706565f304a5ef80dad8f86e7178ee",
+        "code_sha256": "4c4568a331f14de3461213e9f1fd7c5876cdde6899325d15553081bc02e81f97",
+        "purpose": "Explicitly authorized independent repeat of the already selected pure Loop pretraining step3000 plus author IR2R9501 policy/encoders; full val_unseen H5 P10 batch4 seed0. Sixth charged access for the same variant, no further checkpoint selection or fitting. Original five scores remain intact.",
+        "split": "val_unseen",
+        "seed": 0,
+        "expected_episodes": 2349,
+        "subset": false,
+        "subset_ids": [],
+        "label_use": "evaluation",
+        "parameter_fitting_split": "full_train"
+      }
+    },
+    "pilot_budget_revisions": [
+      {
+        "date_utc": "2026-11-23",
+        "id": "memoir-v100-paired-20261123",
+        "previous": {
+          "max_variants": 12,
+          "max_accesses": 36,
+          "max_accesses_per_variant": 3
+        },
+        "revised": {
+          "max_variants": 13,
+          "max_accesses": 39,
+          "max_accesses_per_variant": 3
+        },
+        "evidence": "The ledger already charges 12 distinct pilot configurations and 13 accesses, including the pending V0013. These two verified snapshots belong to one new hybrid model, objective and training configuration. The user fixed both snapshots for V100 comparison before either official rollout. Step 4544 is the train_dev SR/SPL best at snapshot time (78.95465559016961/74.68646800977284 across 2889 instructions). Step 3823 is the earlier fixed intermediate snapshot.",
+        "ledger_before_revision_sha256": "ed6203675d2d6e385f81d0d0e15404518c5c49568ef8b66694c041ed89b43c9e",
+        "scope": "Two full val_unseen pilot accesses, one per fixed checkpoint. Report both val_seen and val_unseen outputs for both checkpoints. The two access IDs do not authorize extra seeds, checkpoint selection, or reruns.",
+        "variant_id": "memoir-hybrid-3mamba2-1attention-trainfit-ir2r-paper-p10",
+        "run_id": "a74ba9e685254ad684058662daf81fb3",
+        "source_commit": "9098e42f6b1fb26bfc5809e265c7ebd2a86dced3",
+        "root": "outputs/memoir-v100-paired-20261123",
+        "method_sha256": "33dbff0a5aaad4166bcf4ac21ef170d3b323304925468071e85afef2fb83866e",
+        "checkpoint_pair_sha256": "02b2f39534b9274c857b741d2f1acd5083bf79574f6a2a4ddcfd5739693e9711",
+        "evaluator_sha256": "4ec6b5b192365949772be255daaa47ecd35ceeb94dd53b45fde8f83c7211e7b4",
+        "metric_audit_sha256": "70edda5e3c056b7163576b1357fc72367d4a82ba0983d245ab1607d3427e24d7",
+        "seed": 0,
+        "planned_accesses": [
+          {
+            "access_id": "V0014",
+            "step": 4544,
+            "checkpoint_sha256": "ba851b6d95224b38a97c5f0fff22efba19955b821bb417be7abbd16328dc79e7",
+            "purpose": "Report both official IR2R tour splits for the fixed train_dev-best hybrid at step 4544 in the paired V100 evaluation, with paper P=10 and seed 0."
+          },
+          {
+            "access_id": "V0015",
+            "step": 3823,
+            "checkpoint_sha256": "9a9647e067345f2e6847c34a5e77224e2f40df03999d76b091726b7ca926f178",
+            "purpose": "Report both official IR2R tour splits for the earlier fixed step 3823 of the same hybrid run in the paired V100 evaluation, with paper P=10 and seed 0."
+          }
+        ]
+      },
+      {
+        "date_utc": "2026-11-24",
+        "id": "memoir-hybrid-nav-horizon-20261124",
+        "previous": {
+          "max_variants": 13,
+          "max_accesses": 39,
+          "max_accesses_per_variant": 3
+        },
+        "revised": {
+          "max_variants": 15,
+          "max_accesses": 45,
+          "max_accesses_per_variant": 3
+        },
+        "evidence": "The user explicitly requested navigation SR/SPL after changing the hybrid model look-ahead steps to 1 and 3. The current pilot ledger has 19 accesses over 13 distinct variants, including baseline accesses and pending V0013. These two inference hyperparameter configurations are new variants under the existing definition. Preserve all historical usage and the existing per-variant limit; no fitting or checkpoint selection is performed.",
+        "scope": "Only V0020 (look_ahead_steps=1) and V0021 (look_ahead_steps=3), one full seed-0 val_unseen navigation access each, with val_seen executed first in each run. This revision does not authorize further seeds, reruns, checkpoint selection, or a new H=5 evaluation. The derived aggregate cap changes from 39 to 45 because the existing ledger computes max_accesses = max_variants * 3; the present user request authorizes only these two new accesses.",
+        "ledger_before_revision_sha256": "04db66662313db4c9a41dbd59364d88300496cbef0b3a77705db31c5529fcdbb",
+        "study_before_revision_file_sha256": "aee441cdb66b10791226db6b28142256add84106202e29764c2f2d7d446d31ff",
+        "before_usage": {
+          "pilot_accesses": 19,
+          "pilot_variants": 13,
+          "pending_pilot_access_ids": [
+            "V0013"
+          ]
+        },
+        "preserved_protocol_fields": [
+          "pilot_seed",
+          "pilot_checkpoint_evaluations_per_variant",
+          "single_extra_pilot_accesses",
+          "fixed_full_train_ir2r_diagnostic",
+          "fixed_full_train_ir2r_diagnostics"
+        ],
+        "checkpoint_step": 5079,
+        "checkpoint_sha256": "9f7e57e53bb139fefe1ee44225703bd63bc668873eee14f1854c51f08176c8b5",
+        "checkpoint_selection": "Existing train_dev-best, fixed by the user before this navigation ablation.",
+        "source_commit": "9098e42f6b1fb26bfc5809e265c7ebd2a86dced3",
+        "baseline_access_id": "V0016",
+        "baseline_look_ahead_steps": 5,
+        "root": "outputs/memoir-hybrid-nav-horizon-20261124",
+        "controlled_args": {
+          "max_pairs": 10,
+          "batch_size": 4,
+          "max_action_len": 15,
+          "feedback": "argmax"
+        },
+        "seed": 0,
+        "execution_order": [
+          {
+            "horizon": 1,
+            "splits": [
+              "val_seen",
+              "val_unseen"
+            ]
+          },
+          {
+            "horizon": 3,
+            "splits": [
+              "val_seen",
+              "val_unseen"
+            ]
+          }
+        ],
+        "episodes": {
+          "val_seen": 1011,
+          "val_unseen": 2349
+        },
+        "semantic_scope": "look_ahead_steps controls imagined state rollout count, graph smart-search depth and historical experience matching horizon together. It is not a prediction-head-only change and not the physical action limit.",
+        "comparison_limitations": [
+          "Horizon changes alter latent random-number consumption even with fixed seed 0, so this is not a per-decision common-noise comparison.",
+          "H=5 is an archived RTX 4060 run; H=1/H=3 use the current Colab T4. Retain hardware and software provenance instead of claiming a same-device rerun."
+        ],
+        "planned_accesses": [
+          {
+            "access_id": "V0020",
+            "category": "pilot",
+            "variant_id": "memoir-hybrid-trainfit-ir2r-p10-lookahead-h1",
+            "method_config": "outputs/memoir-hybrid-nav-horizon-20261124/runner/method-h1.json",
+            "config_sha256": "58d377920dd356b1a9fdce765b8490a7c48672aa2942a0c3057ee6a666c79fb6",
+            "checkpoint_sha256": "9f7e57e53bb139fefe1ee44225703bd63bc668873eee14f1854c51f08176c8b5",
+            "look_ahead_steps": 1,
+            "seed": 0,
+            "split": "val_unseen",
+            "expected_episodes": 2349,
+            "subset": false,
+            "subset_ids": [],
+            "label_use": "evaluation",
+            "parameter_fitting_split": "train_fit",
+            "purpose": "One full seed-0 IR2R navigation evaluation of fixed Hybrid train_dev-best step 5079 with look_ahead_steps=1, after val_seen in the same seeded run; compare SR/SPL against the other requested horizon and archived H=5. P=10, batch=4 and all other inference settings remain fixed. No fitting, tuning, checkpoint selection or rerun."
+          },
+          {
+            "access_id": "V0021",
+            "category": "pilot",
+            "variant_id": "memoir-hybrid-trainfit-ir2r-p10-lookahead-h3",
+            "method_config": "outputs/memoir-hybrid-nav-horizon-20261124/runner/method-h3.json",
+            "config_sha256": "0a0993f86c52db25f0858d31336aa8dbac6bb3ef4e89356473559f6ded250f32",
+            "checkpoint_sha256": "9f7e57e53bb139fefe1ee44225703bd63bc668873eee14f1854c51f08176c8b5",
+            "look_ahead_steps": 3,
+            "seed": 0,
+            "split": "val_unseen",
+            "expected_episodes": 2349,
+            "subset": false,
+            "subset_ids": [],
+            "label_use": "evaluation",
+            "parameter_fitting_split": "train_fit",
+            "purpose": "One full seed-0 IR2R navigation evaluation of fixed Hybrid train_dev-best step 5079 with look_ahead_steps=3, after val_seen in the same seeded run; compare SR/SPL against the other requested horizon and archived H=5. P=10, batch=4 and all other inference settings remain fixed. No fitting, tuning, checkpoint selection or rerun."
+          }
+        ]
+      },
+      {
+        "after_retry_registration_usage": {
+          "h1_variant_accesses": 2,
+          "pilot_accesses": 22,
+          "pilot_variants": 15
+        },
+        "amends_scope_of": "memoir-hybrid-nav-horizon-20261124",
+        "authorization_basis": "The user requested completion of H1/H3 navigation evaluations. Recovering one infrastructure-interrupted run completes that existing request; it is not a new scientific configuration or result-driven search. The original revision prohibited reruns, so this additive record documents the narrowly scoped technical recovery before the new access begins.",
+        "before_usage": {
+          "h1_variant_accesses": 1,
+          "pending_pilot_access_ids": [
+            "V0013",
+            "V0020",
+            "V0021"
+          ],
+          "pilot_accesses": 21,
+          "pilot_variants": 15
+        },
+        "checkpoint_step": 5079,
+        "date_utc": "2026-11-24",
+        "evaluator_change": "Only ACCESS_IDS maps H1 from V0020 to V0022 in a new runner file; inference code and methods remain unchanged. H3 keeps its original runner SHA.",
+        "evidence": "V0020 strictly loaded the fixed weights and completed val_seen 1011/1011; downloaded trajectories passed an independent CPU metric audit. Last saved val_unseen progress was 913/2349, with no completed unseen metrics or final provenance downloaded. The parent observed the old Colab VM disappear and acquired a replacement T4. H3 never started. Exact shutdown time and total lost work are unknown.",
+        "execution": "Run H1 from a fresh process and output directory, seed once before construction, val_seen then val_unseen without reseeding. Do not concatenate partial unseen output or reuse the old seen run as an RNG prefix. Then execute the already-registered H3 with its original runner.",
+        "failure_evidence": {
+          "outputs/memoir-hybrid-nav-horizon-20261124/h1/results-seed0/preds/submit_val_seen.json": {
+            "bytes": 1641852,
+            "sha256": "fd12d55652bfdc3f98a3f44343eef764f2b8787d2f26faa7f159d6bf7f16c3ac"
+          },
+          "outputs/memoir-hybrid-nav-horizon-20261124/h1/results-seed0/preds/val_seen.json": {
+            "bytes": 2613286,
+            "sha256": "9fe12d1299008be45885ce053b5587cd3c97137b8201a95d18b626bfdb8856da"
+          },
+          "outputs/memoir-hybrid-nav-horizon-20261124/launch.log": {
+            "bytes": 102118,
+            "sha256": "ef1ad1de47f56c8550bc7242e5bafffb9c092705910fd485947bb86147e85ec6"
+          },
+          "outputs/memoir-hybrid-nav-horizon-20261124/partial-seen-audit/partial-seen-metric-audit.json": {
+            "bytes": 21943,
+            "sha256": "a5b21bdd7eb5d0a6fb71d3a50ed1223aa1ae922005999c04e8059677f247ad84"
+          },
+          "outputs/memoir-hybrid-nav-horizon-20261124/registrations/h1.json": {
+            "bytes": 1481,
+            "sha256": "9e3d06b909013e399fbc8e5ea5167d482f4aa1d131d020e3d88f2212412fc780"
+          },
+          "outputs/memoir-hybrid-nav-horizon-20261124/registrations/h3.json": {
+            "bytes": 1481,
+            "sha256": "57a01d6ec3f37ceb06ccaa36fdf5ccf7c590d874a1caca86a94a4d96ef5e4da1"
+          }
+        },
+        "id": "memoir-hybrid-nav-horizon-v0020-runtime-loss-recovery-20261124",
+        "ledger_before_revision_sha256": "ebf3cc666ef39882b7896e243532bf6a363aecf8cc0e21a635b8c18db9b86848",
+        "model_source_commit": "9098e42f6b1fb26bfc5809e265c7ebd2a86dced3",
+        "old_evaluator_sha256": "ff3434f7089ff8c99039eea61216b6fbf3d72ea7c63104aa0c31dbf90b833ab1",
+        "planned_accesses": [
+          {
+            "access_id": "V0022",
+            "category": "pilot",
+            "checkpoint_sha256": "9f7e57e53bb139fefe1ee44225703bd63bc668873eee14f1854c51f08176c8b5",
+            "code_sha256": "a781808ecfe4672fa2ddca1a0f81e892ec436684eb9012bd641246659c1ecc84",
+            "config_sha256": "58d377920dd356b1a9fdce765b8490a7c48672aa2942a0c3057ee6a666c79fb6",
+            "expected_episodes": 2349,
+            "label_use": "evaluation",
+            "method_config": "outputs/memoir-hybrid-nav-horizon-20261124/runner/method-h1.json",
+            "parameter_fitting_split": "train_fit",
+            "purpose": "One infrastructure-failure recovery of interrupted V0020: rerun the complete fixed Hybrid step5079 H1 navigation sequence val_seen then val_unseen from seed0, P10, batch4, on the replacement Colab T4. Preserve V0020 as failed and charged. Same checkpoint, method, data and model source; runner change only maps H1 to V0022. No tuning, checkpoint selection, extra seed or horizon.",
+            "runner": "outputs/memoir-hybrid-nav-horizon-recovery-20261124/runner/evaluate_horizon_recovery.py",
+            "seed": 0,
+            "split": "val_unseen",
+            "subset": false,
+            "subset_ids": [],
+            "variant_id": "memoir-hybrid-trainfit-ir2r-p10-lookahead-h1"
+          }
+        ],
+        "preserved_protocol_fields": [
+          "pilot_max_variants",
+          "pilot_checkpoint_evaluations_per_variant",
+          "pilot_seed",
+          "single_extra_pilot_accesses"
+        ],
+        "previous": {
+          "max_accesses": 45,
+          "max_accesses_per_variant": 3,
+          "max_variants": 15
+        },
+        "recovery_evaluator_sha256": "a781808ecfe4672fa2ddca1a0f81e892ec436684eb9012bd641246659c1ecc84",
+        "recovery_root": "outputs/memoir-hybrid-nav-horizon-recovery-20261124",
+        "result_policy": "Report the complete replacement H1 run regardless of score, while retaining the original partial seen result as interruption evidence. Do not choose between the old and replacement seen scores.",
+        "retained_failed_access_id": "V0020",
+        "retained_pending_access_id": "V0021",
+        "retry_access_id": "V0022",
+        "revised": {
+          "max_accesses": 45,
+          "max_accesses_per_variant": 3,
+          "max_variants": 15
+        },
+        "scope": "Single technical-failure retry V0022 for the same H1 variant, checkpoint and seed after V0020 was interrupted by Colab runtime loss. V0020 remains failed and charged. V0021 remains the already registered, not-yet-started H3 access. This permits no other retries, horizons, seeds, checkpoints, method changes or H5 rerun. It does not increase numerical pilot limits or create a variant.",
+        "study_before_revision_file_sha256": "15334aeeaa71243ef9a4bf7476dd0f811e9b895293c2a5d2b7cecccf917a7dae"
+      },
+      {
+        "after_retry_registration_usage": {
+          "h1_variant_accesses": 3,
+          "pilot_accesses": 23,
+          "pilot_variants": 15
+        },
+        "amends_scope_of": [
+          "memoir-hybrid-nav-horizon-20261124",
+          "memoir-hybrid-nav-horizon-v0020-runtime-loss-recovery-20261124"
+        ],
+        "authorization_basis": "The user requested completed H1/H3 navigation results. This one same-configuration infrastructure recovery continues that request without tuning or selecting by validation scores; append this narrow exception before V0023 rather than rewriting previous no-rerun scopes.",
+        "before_usage": {
+          "h1_variant_accesses": 2,
+          "pending_pilot_access_ids": [
+            "V0013",
+            "V0021",
+            "V0022"
+          ],
+          "pilot_accesses": 22,
+          "pilot_variants": 15
+        },
+        "checkpoint_step": 5079,
+        "date_utc": "2026-11-24",
+        "evaluator_change": "Only H1 ACCESS_IDS changes from V0022 to V0023 in a new runner file; original H3 runner and V0021 remain unchanged.",
+        "evidence": "V0022 completed 1011 seen instructions; both downloaded seen JSON files are byte-identical to the audited V0020 files. Last saved unseen progress was 1228/2349. The second Colab VM became unavailable before full unseen output; H3 never started. A replacement T4 was acquired. The exact cause is unconfirmed; idle reclamation is only a hypothesis.",
+        "execution_change": "Keep the existing evaluator running synchronously in the browser notebook kernel instead of relying on an otherwise idle notebook plus detached shell. This changes execution supervision, not model inference. No assertion is made that idle reclamation caused the previous failures.",
+        "execution_order": "Execute the already registered, never-started H3 V0021 first, then recovery H1 V0023. Each horizon uses an independent fresh process, seed0 once before construction, and val_seen then val_unseen without split/tour reseeding. This scheduling change does not share RNG or memory across horizons. Do not append partial unseen or skip a seen RNG prefix.",
+        "failure_evidence": {
+          "outputs/memoir-hybrid-nav-horizon-20261124/partial-seen-audit/partial-seen-metric-audit.json": {
+            "bytes": 21943,
+            "sha256": "a5b21bdd7eb5d0a6fb71d3a50ed1223aa1ae922005999c04e8059677f247ad84"
+          },
+          "outputs/memoir-hybrid-nav-horizon-recovery-20261124/h1/results-seed0/preds/submit_val_seen.json": {
+            "bytes": 1641852,
+            "sha256": "fd12d55652bfdc3f98a3f44343eef764f2b8787d2f26faa7f159d6bf7f16c3ac"
+          },
+          "outputs/memoir-hybrid-nav-horizon-recovery-20261124/h1/results-seed0/preds/val_seen.json": {
+            "bytes": 2613286,
+            "sha256": "9fe12d1299008be45885ce053b5587cd3c97137b8201a95d18b626bfdb8856da"
+          },
+          "outputs/memoir-hybrid-nav-horizon-recovery-20261124/launch.log": {
+            "bytes": 101588,
+            "sha256": "61d14ab821251252cfb429a0a7b4bef6377419195dc1dc8db2f807a78031f794"
+          },
+          "outputs/memoir-hybrid-nav-horizon-recovery-20261124/registrations/h1.json": {
+            "bytes": 1532,
+            "sha256": "e21032ab2d49705705509f8e1c08d3311d2bcc81ca134f2827c388a43fa0a3ec"
+          },
+          "outputs/memoir-hybrid-nav-horizon-recovery-20261124/registrations/h3.json": {
+            "bytes": 1481,
+            "sha256": "57a01d6ec3f37ceb06ccaa36fdf5ccf7c590d874a1caca86a94a4d96ef5e4da1"
+          },
+          "outputs/memoir-hybrid-nav-horizon-recovery-20261124/runtime/navigation-setup-check.json": {
+            "bytes": 2235,
+            "sha256": "18b81a56e831f36f8d1046f7e63d50c88812c4e0c5b85fb4c4da13b35054bba8"
+          }
+        },
+        "id": "memoir-hybrid-nav-horizon-v0022-runtime-loss-kernel-recovery-20261124",
+        "ledger_before_revision_sha256": "66ba829fb8a7b8133c6ad054a6bb2fa5a21971c9d53eee01b643c23f269b99b0",
+        "model_source_commit": "9098e42f6b1fb26bfc5809e265c7ebd2a86dced3",
+        "old_evaluator_sha256": "a781808ecfe4672fa2ddca1a0f81e892ec436684eb9012bd641246659c1ecc84",
+        "planned_accesses": [
+          {
+            "access_id": "V0023",
+            "category": "pilot",
+            "checkpoint_sha256": "9f7e57e53bb139fefe1ee44225703bd63bc668873eee14f1854c51f08176c8b5",
+            "code_sha256": "a260bcde8e7ae1d8a56271e7bb4c2ca92684d9c5bfacdb33f0da6967fdc513f3",
+            "config_sha256": "58d377920dd356b1a9fdce765b8490a7c48672aa2942a0c3057ee6a666c79fb6",
+            "expected_episodes": 2349,
+            "label_use": "evaluation",
+            "method_config": "outputs/memoir-hybrid-nav-horizon-20261124/runner/method-h1.json",
+            "parameter_fitting_split": "train_fit",
+            "purpose": "Single second infrastructure recovery after V0022 runtime loss: complete fixed Hybrid step5079 H1 val_seen then val_unseen from seed0, P10, batch4, on replacement Colab T4 while the notebook kernel remains executing. Preserve V0020 and V0022 as failed and charged. Same model, method and data; evaluator only maps H1 to V0023. No result-driven selection, extra horizon, seed or checkpoint. This is H1 access 3 of 3 under unchanged limits.",
+            "runner": "outputs/memoir-hybrid-nav-horizon-kernel-20261124/runner/evaluate_horizon_kernel.py",
+            "seed": 0,
+            "split": "val_unseen",
+            "subset": false,
+            "subset_ids": [],
+            "variant_id": "memoir-hybrid-trainfit-ir2r-p10-lookahead-h1"
+          }
+        ],
+        "preserved_protocol_fields": [
+          "pilot_max_variants",
+          "pilot_checkpoint_evaluations_per_variant",
+          "pilot_seed",
+          "single_extra_pilot_accesses"
+        ],
+        "previous": {
+          "max_accesses": 45,
+          "max_accesses_per_variant": 3,
+          "max_variants": 15
+        },
+        "recovery_evaluator_path": "outputs/memoir-hybrid-nav-horizon-kernel-20261124/runner/evaluate_horizon_kernel.py",
+        "recovery_evaluator_sha256": "a260bcde8e7ae1d8a56271e7bb4c2ca92684d9c5bfacdb33f0da6967fdc513f3",
+        "result_policy": "Use the entire completed V0023 pair for H1 if successful. Preserve all interrupted seen evidence; do not choose among attempts by score. If this third H1 access fails, this revision authorizes no fourth attempt.",
+        "retained_failed_access_ids": [
+          "V0020",
+          "V0022"
+        ],
+        "retained_pending_access_id": "V0021",
+        "retry_access_id": "V0023",
+        "revised": {
+          "max_accesses": 45,
+          "max_accesses_per_variant": 3,
+          "max_variants": 15
+        },
+        "root": "outputs/memoir-hybrid-nav-horizon-kernel-20261124",
+        "saved_seen_byte_identity": {
+          "submit_val_seen.json": {
+            "byte_identical": true,
+            "original_v0020_path": "outputs/memoir-hybrid-nav-horizon-20261124/h1/results-seed0/preds/submit_val_seen.json",
+            "sha256": "fd12d55652bfdc3f98a3f44343eef764f2b8787d2f26faa7f159d6bf7f16c3ac",
+            "v0022_path": "outputs/memoir-hybrid-nav-horizon-recovery-20261124/h1/results-seed0/preds/submit_val_seen.json"
+          },
+          "val_seen.json": {
+            "byte_identical": true,
+            "original_v0020_path": "outputs/memoir-hybrid-nav-horizon-20261124/h1/results-seed0/preds/val_seen.json",
+            "sha256": "9fe12d1299008be45885ce053b5587cd3c97137b8201a95d18b626bfdb8856da",
+            "v0022_path": "outputs/memoir-hybrid-nav-horizon-recovery-20261124/h1/results-seed0/preds/val_seen.json"
+          }
+        },
+        "scope": "Only one further technical-failure retry V0023 for unchanged H1 after V0022 runtime loss. Retain V0020 and V0022 as failed and budget-charged, and V0021 pending for original H3. H1 consumes its third of three allowed accesses; no numerical limit increase, new variant, additional retry, seed, checkpoint, method or H5 evaluation is permitted by this record.",
+        "study_before_revision_file_sha256": "243f0ad33dd656d37f39cc55a3b0af4885b7d9b39e5e2b78f7a35806bc3ed42d"
+      },
+      {
+        "id": "memoir-author-policy-hybrid-pretrain-world-swap-20261124",
+        "date_utc": "2026-11-24",
+        "previous": {
+          "max_variants": 15,
+          "max_accesses": 45,
+          "max_accesses_per_variant": 3
+        },
+        "revised": {
+          "max_variants": 16,
+          "max_accesses": 48,
+          "max_accesses_per_variant": 3
+        },
+        "authorization_basis": "Current explicit user request and clarification that the donor world model must have had no post-training.",
+        "scope": "Only V0024: one full seed-0 unseen evaluation after full seen, H5 P10 batch4. Raising the derived aggregate cap does not authorize additional seeds, checkpoints, tuning or reruns. Preserve all past pilot accesses and per-variant limits.",
+        "ledger_before_revision_sha256": "07967d9eaf8741efb08250bc2ce71b6eb4554ce8d3008c732dd937c306590c47",
+        "study_before_revision_file_sha256": "fba01025f6702f9ff0d61b8308210b2d2a98e41a244a3b610f6c5b35445ac5e5",
+        "before_usage": {
+          "study_id": "arrival-evidence-20261003",
+          "usage": {
+            "pilot": {
+              "accesses": 23,
+              "variants": {
+                "DUET-official-frozen": 1,
+                "E1-common-pool-endpoint-C1": 1,
+                "E1-common-pool-endpoint-C2": 1,
+                "E1-common-pool-endpoint-C3": 1,
+                "E1-common-pool-endpoint-M": 1,
+                "E2-loop-v1-relative": 1,
+                "E2-loop-v1-absolute": 1,
+                "Memoir-official-IR2R-seed0-20261027": 1,
+                "Memoir-M5-full-fit-fixed-20261103": 2,
+                "Memoir-Drama-Mamba2-frozen-encoder-20261118": 1,
+                "memoir-mamba2-4x768-fulltrain-ir2r-fixed1245-paper-p10": 1,
+                "memoir-mamba2-4x768-fulltrain-ir2r-fixed7661-paper-p10": 2,
+                "memoir-hybrid-3mamba2-1attention-trainfit-ir2r-paper-p10": 5,
+                "memoir-hybrid-trainfit-ir2r-p10-lookahead-h1": 3,
+                "memoir-hybrid-trainfit-ir2r-p10-lookahead-h3": 1
+              }
+            },
+            "diagnostic_analysis": {
+              "accesses": 14,
+              "variants": {
+                "frozen-duet-stop-opportunity-v1": 1,
+                "E2-E1-complete-failure-diagnosis": 1,
+                "Memoir-unseen-failure-diagnosis-20261027": 1,
+                "Memoir-case7295-passive-T4-20261110": 2,
+                "Memoir-full-failure-inference-census-20261110": 1,
+                "Memoir-full-failure-inference-census-resume-20261110": 1,
+                "Memoir-full-failure-inference-census-wsl-20261110": 1,
+                "Memoir-offline-module-localization-20261111": 1,
+                "Memoir-transformer-world-forecast-20261122": 1,
+                "Memoir-mamba2-world-forecast-20261122": 1,
+                "Memoir-hybrid-world-forecast-20261122": 1,
+                "memoir-hybrid-5079-saved-trajectory-failure-types": 1,
+                "memoir-hybrid-ir2r-world-forecast-20261124": 1
+              }
+            }
+          },
+          "pilot_limits": {
+            "budget_id": "pilot",
+            "category": "pilot",
+            "max_variants": 15,
+            "max_accesses": 45,
+            "max_accesses_per_variant": 3,
+            "seeds": [
+              0
+            ],
+            "splits": [
+              "val_unseen"
+            ]
+          },
+          "pending": [
+            "V0013"
+          ],
+          "outcomes": {
+            "V0001": "completed",
+            "S0001": "completed",
+            "V0002": "completed",
+            "V0003": "completed",
+            "V0004": "completed",
+            "V0005": "completed",
+            "S0002": "completed",
+            "V0006": "completed",
+            "V0007": "completed",
+            "V0008": "completed",
+            "S0003": "completed",
+            "V0009": "failed",
+            "V0010": "completed",
+            "S0004": "completed",
+            "S0005": "completed",
+            "S0006": "failed",
+            "S0007": "failed",
+            "S0008": "completed",
+            "S0009": "completed",
+            "V0011": "completed",
+            "V0012": "completed",
+            "S0010": "completed",
+            "S0011": "completed",
+            "S0012": "completed",
+            "V0014": "completed",
+            "V0015": "completed",
+            "V0017": "completed",
+            "V0016": "completed",
+            "V0018": "completed",
+            "V0019": "completed",
+            "S0013": "completed",
+            "S0014": "completed",
+            "V0020": "failed",
+            "V0022": "failed",
+            "V0021": "completed",
+            "V0023": "completed"
+          },
+          "legacy_notes": [
+            "Legacy baseline records are preserved byte-for-byte. The protocol includes the baseline in the pilot budget, so V0001 consumes one variant and one access even though its original variant_budget_charge was 0. Missing legacy code identity is not reconstructed."
+          ]
+        }
+      },
+      {
+        "id": "memoir-hybrid-fulltrain-colab-20261126",
+        "date_utc": "2026-11-26",
+        "previous": {
+          "max_variants": 16,
+          "max_accesses": 48,
+          "max_accesses_per_variant": 3
+        },
+        "revised": {
+          "max_variants": 17,
+          "max_accesses": 51,
+          "max_accesses_per_variant": 3
+        },
+        "authorization_basis": "User explicitly requested this Colab T4 run from pure Hybrid pretraining step 5000 on the complete author train split, including train_fit and train_dev, with bounded author-style val_unseen checkpoint selection. This run-specific authorization overrides default WSL/train_fit guidance without changing other experiments.",
+        "variant_id": "memoir-hybrid-3mamba2-1attention-fulltrain-ir2r-10000-authorselect-20261126",
+        "method_config": "configs/memoir_hybrid_fulltrain_colab_20261126.json",
+        "method_sha256": "0abac07d1219abb26c68ec5394c095b0ef1f6365245627c2fc8502bf905e85ac",
+        "root": "outputs/memoir-hybrid-fulltrain-colab-20261126",
+        "pretrain_model_sha256": "22c212dcda838d98302b15d875fb53a63fb7857824b23846f62355b41089cdb1",
+        "parameter_fitting_split": "full_train",
+        "train_seed": 0,
+        "eval_seed": 0,
+        "evaluation_split": "val_unseen",
+        "expected_episodes": 2349,
+        "updates": 10000,
+        "evaluation_every_updates": 500,
+        "max_attempts": 20,
+        "eval_first": false,
+        "evaluate_val_seen": false,
+        "access_id_prefix": "FT20261126-",
+        "selection": "maximize val_unseen SR+SPL; equality chooses later checkpoint",
+        "failed_attempts_consume_budget": true,
+        "automatic_extra_retries": false,
+        "scope": "One frozen full-train variant only, at most 20 attempted complete unseen evaluations including final update 10000; no initial evaluation, additional seen run, extra final-best rerun, extra seed or automatic budget growth. Every actual request is added to fixed_full_train_ir2r_diagnostics with verified checkpoint/code/config SHA immediately before registration. Attempts 4..20 also require an exact single_extra_pilot_accesses request. No future placeholder checkpoint SHA or pre-consumed future access.",
+        "ledger_before_revision_sha256": "96fc301898f07d4feee113a7f1bb6e411386ed15dc275b682fa3d5130c9cb707",
+        "usage_before_revision": {
+          "pilot_accesses": 24,
+          "pilot_variants": 16,
+          "pending_preserved": [
+            "V0013"
+          ]
+        },
+        "evaluation_seed_note": "0 for this run; previous internal train_dev wrapper used 917. Global pilot_seed remains 0.",
+        "execution_binding": {
+          "experiment_id": "6c40480239679203646773e6b6a3c1fba08dbef50874d64e1ba48ebfda3b2a1a",
+          "config_sha256": "0abac07d1219abb26c68ec5394c095b0ef1f6365245627c2fc8502bf905e85ac",
+          "code_sha256": "5fcdba65d003d2bd4614332e97331966875f8f6ca0305b0ec064a1925c58afa5",
+          "store_id": "395294a21bdc40da8860b48148e5d0d1"
+        },
+        "hardware_selection": {
+          "date_utc": "2026-11-26",
+          "previous_batch_size": 8,
+          "previous_method_sha256": "073a90e7c26ed3894b99ff7c37237446f02cf92ad912c4d1481d1b8ceaf8c278",
+          "selected_batch_size": 4,
+          "selected_method_sha256": "0abac07d1219abb26c68ec5394c095b0ef1f6365245627c2fc8502bf905e85ac",
+          "evidence": "The batch-8 short capacity probe passed, but the actual long-tour run encountered CUDA OOM around update 59. Its complete logs and prior deployed method configuration are retained in the experiment archive.",
+          "validation_accesses_before_selection": 0,
+          "decision": "Start a new ir2r-b4 experiment from the same complete pure-pretraining step-5000 handoff. This is a fresh run, not a resume of the failed batch-8 attempt. The user was informed before restarting.",
+          "training_update_budget": 10000,
+          "unchanged": "Full author train; frozen encoders; training/evaluation P20 H5 seed0; evaluation batch4; every500 threshold; at most20 unseen attempts; SR+SPL selection; no initial/seen/final-best extra evaluation.",
+          "ledger_sha256_at_selection": "96fc301898f07d4feee113a7f1bb6e411386ed15dc275b682fa3d5130c9cb707"
+        }
+      },
+      {
+        "id": "memoir-hybrid-fulltrain-4060-20261127",
+        "date_utc": "2026-11-27",
+        "previous": {
+          "max_variants": 17,
+          "max_accesses": 51,
+          "max_accesses_per_variant": 3
+        },
+        "revised": {
+          "max_variants": 18,
+          "max_accesses": 54,
+          "max_accesses_per_variant": 3
+        },
+        "authorization_basis": "User explicitly requested full author train including former train_dev on 4060 and val_unseen evaluation, and selected migration with stopping the old Colab task. This supersedes future old-run approvals only; prior accesses and frozen identities are retained.",
+        "variant_id": "memoir-hybrid-3mamba2-1attention-fulltrain-ir2r-10000-4060-20261127",
+        "method_config": "configs/memoir_hybrid_fulltrain_4060_20261127.json",
+        "method_sha256": "bffe795e11b83e52a5fcbee514b358f5d9f1739b3786f2d31be5e0f347879d6b",
+        "root": "outputs/memoir-hybrid-fulltrain-4060-20261127",
+        "pretrain_model_sha256": "22c212dcda838d98302b15d875fb53a63fb7857824b23846f62355b41089cdb1",
+        "parameter_fitting_split": "full_train",
+        "train_seed": 0,
+        "eval_seed": 0,
+        "evaluation_split": "val_unseen",
+        "expected_episodes": 2349,
+        "updates": 10000,
+        "evaluation_every_updates": 500,
+        "first_evaluation_update": 1000,
+        "max_attempts": 19,
+        "eval_first": false,
+        "evaluate_val_seen": false,
+        "selection": "maximize val_unseen SR+SPL; equality chooses later checkpoint",
+        "failed_attempts_consume_budget": true,
+        "automatic_extra_retries": false,
+        "execution_binding": {
+          "experiment_id": "dad3d692e294ce89a79e79638811963a1c446b5804752e8da27378a04c270cd8",
+          "config_sha256": "bffe795e11b83e52a5fcbee514b358f5d9f1739b3786f2d31be5e0f347879d6b",
+          "code_sha256": "92b720d0baf88aa06a7d3b1e6c281fac49ae3a95cf8a9c3c5971a46ce7a274a1",
+          "store_id": "a2f276547b994b64ba6ba93ce257fd7f"
+        },
+        "family_budget": {
+          "access_id_prefix": "FT20261126-",
+          "max_attempts": 20,
+          "local_ordinal_offset": 1,
+          "prior_charged_accesses": [
+            "FT20261126-01"
+          ],
+          "variants": [
+            "memoir-hybrid-3mamba2-1attention-fulltrain-ir2r-10000-authorselect-20261126",
+            "memoir-hybrid-3mamba2-1attention-fulltrain-ir2r-10000-4060-20261127"
+          ],
+          "supersedes_future_approvals_only": true,
+          "active_approval_revision": "memoir-hybrid-fulltrain-4060-20261127",
+          "old_approval_agents_disabled": true,
+          "old_approval_disable_evidence": "outputs/memoir-hybrid-fulltrain-4060-20261127/migration-stop-evidence.json (sha256=4f27616c91ea039d6bbb85744072aa3ff365390ed9bfdfbda2c75b60b9c2735c)",
+          "legacy_execution_binding": {
+            "experiment_id": "6c40480239679203646773e6b6a3c1fba08dbef50874d64e1ba48ebfda3b2a1a",
+            "config_sha256": "0abac07d1219abb26c68ec5394c095b0ef1f6365245627c2fc8502bf905e85ac",
+            "code_sha256": "5fcdba65d003d2bd4614332e97331966875f8f6ca0305b0ec064a1925c58afa5",
+            "store_id": "395294a21bdc40da8860b48148e5d0d1"
+          },
+          "legacy_registration_sha256": "ec0d23991e251a47acdf282d77ccb924a96edb4d98f01feb4c11c29724c65ba3"
+        },
+        "scope": "One new batch/config variant; local ordinals 1..19 map to family FT20261126-02..20. FT01 remains charged even if pending forever. First unseen evaluation at update 1000, then 500-update thresholds through 10000, complete-tour boundaries. No initial/seen/final-best rerun or automatic retry. Register exact actual checkpoint only after Mac backup readback; per-variant extensions only for new local ordinals 4..19. Global parameter_fitting_split and default three per-variant accesses remain unchanged."
+      },
+      {
+        "id": "memoir-loop-pretrain-4060-20261128",
+        "date_utc": "2026-11-28",
+        "authorization_basis": "在4060上续训loop模型的预训练；不等Mac检查或备份；替换作者原模型世界模型，阶段性val_unseen，以SR选优。 User confirmed the five fixed pretraining steps 1000/2000/3000/4000/5000. This is a run-specific explicit exception to train_dev selection and Mac backup gates; validation labels never enter parameter fitting.",
+        "variant_id": "memoir-loop-r2-pretrain-author-policy-unseen-sr-20261128",
+        "method_config": "configs/memoir_loop_pretrain_4060_20261128.json",
+        "method_file_sha256": "9fa6c75757aaffc1ed77f966882258ea448c087e6f00701ab1d36a6a7ccdf84b",
+        "root": "outputs/memoir-loop-pretrain-4060-20261128",
+        "previous": {
+          "pilot_max_variants": 18,
+          "pilot_checkpoint_evaluations_per_variant": 3,
+          "derived_max_accesses": 54
+        },
+        "revised": {
+          "pilot_max_variants": 19,
+          "pilot_checkpoint_evaluations_per_variant": 3,
+          "derived_max_accesses": 57
+        },
+        "usage_before_revision": {
+          "pilot_accesses": 28,
+          "pilot_variants": 18
+        },
+        "ledger_before_revision_sha256": "6910361f26e168030c3aea48784dd03564ed01ce970d49bfae1faf59a0f0633d",
+        "study_before_revision_file_sha256": "bc92c5f7041861e1534fc86160479b3b25455c0110d48a9b5a59fe1d5ab3eaee",
+        "delegated_remote_access_policy_id": "memoir-loop-pretrain-4060-20261128",
+        "scope": "One new pure Loop pretraining variant. Exactly five planned full val_unseen attempts, selected by SR only. This delegation authorizes this variant beyond default 3 only up to 5; does not relax other variants. Existing pending/failed accesses remain charged, and the stopped hybrid run is not restarted or refunded."
+      },
+      {
+        "id": "memoir-loop-best3000-retest-20261129",
+        "date_utc": "2026-11-29",
+        "authorization_basis": "用户要求对已选step3000完整val_seen测试一次，完整val_unseen独立复测一次。",
+        "variant_id": "memoir-loop-r2-pretrain-author-policy-unseen-sr-20261128",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-loop-r2-pretrain-author-policy-unseen-sr-20261128",
+          "config_sha256": "9fa6c75757aaffc1ed77f966882258ea448c087e6f00701ab1d36a6a7ccdf84b",
+          "checkpoint_sha256": "1befbb108d60925ce46890a66ded185161706565f304a5ef80dad8f86e7178ee",
+          "code_sha256": "4c4568a331f14de3461213e9f1fd7c5876cdde6899325d15553081bc02e81f97",
+          "purpose": "Explicitly authorized independent repeat of the already selected pure Loop pretraining step3000 plus author IR2R9501 policy/encoders; full val_unseen H5 P10 batch4 seed0. Sixth charged access for the same variant, no further checkpoint selection or fitting. Original five scores remain intact.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "protocol": "outputs/memoir-loop-best3000-retest-20261129/protocol.json",
+        "protocol_file_sha256": "3488b264f9485b3413c544f9f2928ed03c37d5dbf89225ddc6378c7fd62d809b",
+        "execution_code_manifest_sha256": "4c4568a331f14de3461213e9f1fd7c5876cdde6899325d15553081bc02e81f97",
+        "prior_loop_accesses": [
+          "LP20261128-01",
+          "LP20261128-02",
+          "LP20261128-03",
+          "LP20261128-04",
+          "LP20261128-05"
+        ],
+        "additional_full_val_unseen_attempts": 1,
+        "additional_full_val_seen_attempts": 1,
+        "seen_access_id": "LPR20261129-S01",
+        "unseen_access_id": "LPR20261129-U01",
+        "pilot_variant_limit_unchanged": 19,
+        "pilot_aggregate_limit_unchanged": 57,
+        "ordinary_per_variant_limit_unchanged": 3,
+        "exact_loop_variant_access_limit": 6,
+        "failed_or_pending_attempts_consume_budget": true,
+        "automatic_retries": false,
+        "previous_results_preserved": true,
+        "selection": "step3000 was selected before this authorization; this pair is reporting/repeatability only; no retuning, checkpoint reselection or best-of-two reporting",
+        "scope": "Only one full seen and one full unseen pass of the fixed pretrained step3000 model; same variant retains all prior charges. The normal train_fit rule and all other experiment limits are unchanged."
+      },
+      {
+        "id": "memoir-author-nav-pretrain-2x512-20261129",
+        "local_date": "2026-11-29",
+        "variant_id": "memoir-author-ir2r-pretrain-mamba2-2x512-p10-h5",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-author-ir2r-pretrain-mamba2-2x512-p10-h5",
+          "config_sha256": "f4cd1ae4b0dec7f6a30cd3c119bc175e591b31b331eda8ae8738efddc4f95cbf",
+          "checkpoint_sha256": "d03fcadfb5b6e550692a3e060e090626664447569004d4333042127c82bd322f",
+          "code_sha256": "13f1350743e029498bce7ab0533e173f2286bf2454ff7b9d92e9e95f22b96760",
+          "purpose": "Evaluate the fixed 2x512 Mamba-2 pure pretraining world model from step 1000 (lowest training-development pretraining loss before navigation) with the author IR2R epoch 9501 policy and encoders. H5 P10 seed 0 batch 4, full author tour coverage on RTX 4060. Report both splits; no navigation fitting, validation-based checkpoint selection or additional passes.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "train_fit"
+        },
+        "authorization": "User requested one complete seen/unseen evaluation with the 2x512 pure-pretraining world model substituted into the original author policy.",
+        "previous_pilot_variant_limit": 19,
+        "revised_pilot_variant_limit": 20,
+        "previous_total_limit": 57,
+        "revised_total_limit": 60,
+        "ordinary_per_variant_limit": 3,
+        "previous_pilot_accesses": 34,
+        "previous_pilot_variants": 19,
+        "full_seen_access_id": "M51220261129-S01",
+        "full_unseen_access_id": "M51220261129-U01",
+        "max_authorized_attempts_per_split": 1,
+        "automatic_retries": false,
+        "protocol": "outputs/memoir-author-nav-pretrain-2x512-20261129/tools/method.json",
+        "protocol_sha256": "f4cd1ae4b0dec7f6a30cd3c119bc175e591b31b331eda8ae8738efddc4f95cbf",
+        "scope": "Single fixed pretraining donor, author navigation policy, seed, settings and checkpoint for both splits. All prior registrations remain charged.",
+        "world_model_training_split": "train_fit",
+        "world_model_selection": "lowest train_dev pretraining loss",
+        "author_navigation_weights": "fixed published epoch 9501; prior full-train exposure",
+        "study_before_revision_sha256": "25a466135315edc5bce35f0070959695ab5187d3642c942c8d9ba6c88e621c03",
+        "ledger_before_revision_sha256": "4f05505bf24139c922b7ef33d09cc0e49027fb09553482716aa6cf2b68163b17"
+      },
+      {
+        "id": "memoir-author-nav-pretrain-4x768-20261129",
+        "local_date": "2026-11-29",
+        "variant_id": "memoir-author-ir2r-pretrain-mamba2-4x768-p10-h5",
+        "request": {
+          "category": "pilot",
+          "variant_id": "memoir-author-ir2r-pretrain-mamba2-4x768-p10-h5",
+          "config_sha256": "f4354cc99353e9c4a9e7f7355a8cd18157a0dd7ecdb1e7cc5df9b30e81ab7947",
+          "checkpoint_sha256": "f058b8906e73b3b06769728de1c5d81f555b6b5d2c6185fda26199384a3e7118",
+          "code_sha256": "6bffd84ede6e1773b272fd16658dadb3c29e3a61d1bf17837d33618054f9775c",
+          "purpose": "Evaluate the fixed 4x768 Mamba-2 pure pretraining world model from step 5000 (fixed final step before navigation training) with the author IR2R epoch 9501 policy and encoders. H5 P10 seed 0 batch 4, full author tour coverage on RTX 4060. Report both splits; no navigation fitting, validation-based checkpoint selection or additional passes.",
+          "split": "val_unseen",
+          "seed": 0,
+          "expected_episodes": 2349,
+          "subset": false,
+          "subset_ids": [],
+          "label_use": "evaluation",
+          "parameter_fitting_split": "full_train"
+        },
+        "authorization": "User requested one complete seen/unseen evaluation with the 4x768 pure-pretraining world model substituted into the original author policy.",
+        "previous_pilot_variant_limit": 20,
+        "revised_pilot_variant_limit": 21,
+        "previous_total_limit": 60,
+        "revised_total_limit": 63,
+        "ordinary_per_variant_limit": 3,
+        "previous_pilot_accesses": 35,
+        "previous_pilot_variants": 20,
+        "full_seen_access_id": "M76820261129-S01",
+        "full_unseen_access_id": "M76820261129-U01",
+        "max_authorized_attempts_per_split": 1,
+        "automatic_retries": false,
+        "protocol": "outputs/memoir-author-nav-pretrain-4x768-20261129/tools/method.json",
+        "protocol_sha256": "f4354cc99353e9c4a9e7f7355a8cd18157a0dd7ecdb1e7cc5df9b30e81ab7947",
+        "scope": "Single fixed pretraining donor, author navigation policy, seed, settings and checkpoint for both splits. All prior registrations remain charged.",
+        "world_model_training_split": "full_train",
+        "world_model_selection": "fixed final pretraining step 5000",
+        "author_navigation_weights": "fixed published epoch 9501; prior full-train exposure",
+        "study_before_revision_sha256": "e98d8165465b9b9f099a8effbbf473da321040b5422a0d71302176117d245bfa",
+        "ledger_before_revision_sha256": "67e1869a5e0634400cb3ac24345369652d4136c3be50e0a58d46e4dd417a371e"
+      },
+      {
+        "id": "memoir-loop-author-ir2r-20261129",
+        "local_date": "2026-11-29",
+        "variant_id": "memoir-loop-author9501-wm3000-fulltrain-ir2r-10000-4060-20261129",
+        "authorization_basis": "User selected full official training, including former train_dev, with checkpoint selection on full val_unseen by SR. This run continues the Loop evaluation initialization. The selected schedule repeats the preceding full-training schedule on the 4060.",
+        "previous": {
+          "pilot_max_variants": 21,
+          "pilot_checkpoint_evaluations_per_variant": 3,
+          "derived_max_accesses": 63
+        },
+        "revised": {
+          "pilot_max_variants": 22,
+          "pilot_checkpoint_evaluations_per_variant": 3,
+          "derived_max_accesses": 66
+        },
+        "usage_before_revision": {
+          "pilot_accesses": 36,
+          "pilot_variants": 21
+        },
+        "ledger_before_revision_sha256": "5c7b281ae588cc45673337700107784809fe90bfe1757cc15aebc50b4b333bcd",
+        "study_before_revision_file_sha256": "9f63f09d31158649a0cbd37d4e26fd388dd13f18cd206248696285a51563c08b",
+        "method_config": "configs/memoir_loop_author_ir2r_4060_20261129.json",
+        "method_file_sha256": "e9b8327d16217b341f38bfc8dc629f9f9442cfd4d8b33f8afce2405e5b5ddb33",
+        "remote_policy": "configs/memoir_loop_author_ir2r_access_20261129.json",
+        "remote_policy_file_sha256": "29a9a853d9d5a437cd6ea6136f431b239fd2d7bcbee7b92994d0ef8dcd9536d3",
+        "scope": "One new fixed Loop post-training variant, up to 19 actual val_unseen attempts. The 19 reservations are distinct from charged accesses; include yet-unreconciled reservations in later budgeting. Earlier variants, accesses, failed/pending outcomes and the ordinary limit of three accesses per variant remain intact. All validation labels are used for evaluation/selection only."
+      },
+      {
+        "id": "memoir-loop-stop-fulltrain-20261203",
+        "local_date": "2026-12-03",
+        "authorization_basis": "Fit only a bounded STOP correction using all official IR2R training scenes and tour instructions. Evaluate the final fixed adapter using the full val_unseen split on the RTX 4060.",
+        "variant_id": "memoir-loop6004-fulltrain-stop-residual-20261203",
+        "previous_max_variants": 22,
+        "revised_max_variants": 23,
+        "new_authorized_attempts": 1,
+        "scope": "One terminal full-train STOP residual and one seed-0 full validation. Other delegated slots remain reserved."
+      },
+      {
+        "id": "memoir-loop-stop-e16-20261203",
+        "local_date": "2026-12-03",
+        "authorization_basis": "Continue the same small STOP adapter from epoch 8 on the complete original training data, and assess further navigation improvement using the previously specified full val_unseen protocol.",
+        "variant_id": "memoir-loop6004-fulltrain-stop-residual-e16-20261203",
+        "previous_max_variants": 23,
+        "revised_max_variants": 24,
+        "new_authorized_attempts": 1,
+        "scope": "One terminal full-train STOP residual and one seed-0 full validation. Other delegated slots remain reserved."
+      },
+      {
+        "id": "memoir-loop-sr2-moveonly-20261203",
+        "local_date": "2026-12-03",
+        "authorization_basis": "User reiterated that a +2 percentage-point gain must be measured on full val_unseen after the previous pilot reported 24/24 variants. One prospective controlled comparison under the existing budget_revision_policy.",
+        "evidence": "The first mixed intervention changed STOP, latent readout and MOVE together; it scored 1822/2349 vs E8 1831/2349. The native E8 MOVE-only intervention was specified before that full validation and has no own full val_unseen result.",
+        "variant_id": "memoir-loop6004-e8-native-author-move50-20261203",
+        "access_id": "SR2-20261203-U02",
+        "previous_max_variants": 24,
+        "revised_max_variants": 25,
+        "previous_derived_max_accesses": 72,
+        "revised_derived_max_accesses": 75,
+        "usage_before_revision": {
+          "pilot_accesses": 39,
+          "pilot_variants": 24
+        },
+        "ledger_before_revision_sha256": "ee9dc06ab9b22e088af59bb7269dacdb95406842e7a3254a3b0e4010572d168d",
+        "study_before_revision_file_sha256": "5eba2e13815ae87cd821a485b62c7b4645f884556d8425c7a4fa733a6f08a9bd",
+        "method_file_sha256": "c6823ce6474a9699bbf3fc34de76b3dda13d204f3d0460b4118c15ddbf2c3654",
+        "new_authorized_attempts": 1,
+        "scope": "One full seed-0 navigation with a fixed MOVE blend. All prior access charges and reservations persist. No additional attempts under this revision."
+      },
+      {
+        "id": "memoir-dual-world-pilot-20261203",
+        "local_date": "2026-12-03",
+        "authorization_basis": "One conditional full val_unseen pilot was authorized for the dual complete models, only after U02 fell short and the train-only engineering smoke passed.",
+        "evidence": "U02 achieved 1826/2349, below 1878. The frozen U03 runs both full policies, including independent world states and STOP decisions, and passed the matched train-only smoke.",
+        "variant_id": "memoir-loop6004-e8-author9501-fullpolicy-coupled50-20261203",
+        "access_id": "SR2-20261203-U03",
+        "previous_max_variants": 25,
+        "revised_max_variants": 26,
+        "previous_derived_max_accesses": 75,
+        "revised_derived_max_accesses": 78,
+        "usage_before_revision": {
+          "pilot_accesses": 40,
+          "pilot_variants": 25
+        },
+        "ledger_before_revision_sha256": "777c65a47a83984ff01f02bb9a73e01d2fd3547915b103c0383d2b1e30c68ea3",
+        "study_before_revision_file_sha256": "2bfb7fd3aeff7e7156cae50ee865d7e68b1e10f2f5100e709be30cd59c4d9b9e",
+        "method_file_sha256": "9ad08967cd68aadc6bbbf87f74934296ff8a244b7a1eadbd0f05187dfa402107",
+        "new_authorized_attempts": 1,
+        "scope": "One full seed-0 navigation using the frozen dual full-model ensemble. All prior access charges and reservations persist. No additional attempts under this revision."
+      },
+      {
+        "id": "memoir-dual-world-overlap-20261203",
+        "local_date": "2026-12-03",
+        "authorization_basis": "The user requested the two-point full-val_unseen objective and endorsed the dual full-model approach. This prospective revision is limited to one partial-menu fusion configuration using those same two frozen models.",
+        "evidence": "U03 achieved 1837/2349, below 1878. U03 could combine only 3642 of 14792 inference menus. U04 extends the same two checked models to overlapping menus without changing weight, seed, training or data; the matching engineering smoke passed.",
+        "variant_id": "memoir-loop6004-e8-author9501-fullpolicy-overlap50-20261203",
+        "access_id": "SR2-20261203-U04",
+        "previous_max_variants": 26,
+        "revised_max_variants": 27,
+        "previous_derived_max_accesses": 78,
+        "revised_derived_max_accesses": 81,
+        "usage_before_revision": {
+          "pilot_accesses": 41,
+          "pilot_variants": 26
+        },
+        "ledger_before_revision_sha256": "6751ae9a3da9699d327e152793c5905905f8010cf9d0baeca320f68d157d7611",
+        "study_before_revision_file_sha256": "184108494620b8c90adb16b68ddb91eaf65ac9ad83c9fd30a5dcffe13da5a077",
+        "method_file_sha256": "874c2ebdea9c30d799e7b6a4ea8b983a39811820f28baa6357eab8f9555e0f50",
+        "new_authorized_attempts": 1,
+        "scope": "One full seed-0 navigation using the frozen U04 partial-menu rule. No parameter sweeps or retries. All prior access charges and reservations persist. No additional attempts under this revision."
+      },
+      {
+        "id": "memoir-dual-world-stopconfirm-20261203",
+        "local_date": "2026-12-03",
+        "authorization_basis": "User explicitly requested further optimization toward the two-point val_unseen SR target and approved reporting the two-model method separately. Before U05, add one frozen one-probe verification method and one full validation attempt.",
+        "evidence": "U03 succeeded on 1837 of 2349 instructions with 170 reached-then-failed episodes; U04 succeeded on 1835. Testing one inference-visible cross-check for ambiguous stops addresses a different mechanism from expanding the fusion menu.",
+        "variant_id": "memoir-loop6004-e8-author9501-fullpolicy-stopconfirm50-20261203",
+        "access_id": "SR2-20261203-U05",
+        "previous_max_variants": 27,
+        "revised_max_variants": 28,
+        "previous_derived_max_accesses": 81,
+        "revised_derived_max_accesses": 84,
+        "usage_before_revision": {
+          "pilot_accesses": 42,
+          "pilot_variants": 27
+        },
+        "ledger_before_revision_sha256": "1f9bd4c574d5a9fa2b98427533876e7c026fc0d2b6e22f96ca1f96059903c654",
+        "study_before_revision_file_sha256": "097b01562dbf58531400ca98d7b94191e4482d336b5cc7c48b7d9c1655b1b269",
+        "method_file_sha256": "c4dd2e242cf739cfb6410c48f087cce29ea818f2e404feb6affe001da34ac503",
+        "new_authorized_attempts": 1,
+        "scope": "One full seed-0 navigation using the frozen U05 one-probe STOP rule. No parameter sweeps or retries. All prior access charges and reservations persist. No additional attempts under this revision."
+      },
+      {
+        "id": "memoir-dual-world-firsthop-20261203",
+        "local_date": "2026-12-03",
+        "authorization_basis": "User explicitly requested further optimization for the full val_unseen +2 pp goal and previously approved the two-model deployment. One prospectively defined routing variant.",
+        "evidence": "Prior STOP check produced 1830/2349. This independently fixed method compares physically shared first moves across different destination menus, using no validation inputs for fitting.",
+        "variant_id": "memoir-loop6004-e8-author9501-firsthop-equalmove-20261203",
+        "access_id": "SR2-20261203-U06",
+        "previous_max_variants": 28,
+        "revised_max_variants": 29,
+        "previous_derived_max_accesses": 84,
+        "revised_derived_max_accesses": 87,
+        "usage_before_revision": {
+          "pilot_accesses": 43,
+          "pilot_variants": 28
+        },
+        "ledger_before_revision_sha256": "8af85369b988a3c7ba78f1204ac3eb13b1158990253bcf55f125b453188857fc",
+        "study_before_revision_file_sha256": "ee715df5d557607b5a68bd30131a58b224fb4668b7d491cf9cd523d9e2e72a55",
+        "method_file_sha256": "11ea2f68b2dad7311d24045115796c9de15473a98331517f2f53a6bab5fc6cf6",
+        "new_authorized_attempts": 1,
+        "scope": "One full seed-0 navigation using the frozen U06 first-physical-edge rule. No parameter sweeps or retries. All prior access charges and reservations persist. No additional attempts under this revision."
+      },
+      {
+        "id": "memoir-sr2-selected-followup-20261204",
+        "local_date": "2026-12-04",
+        "authorization_basis": "User continued the +2pp val_unseen SR optimization and allowed the dual-model inference setting. One selected new variant and one full seed-0 attempt.",
+        "evidence": "All five real, independently route-scored continuous train_dev panels contain the same 477 instructions. New actions: ridge 429, two stochastic replicas 435, conditional paid exploration threshold 0.175 obtained 439 and threshold 0.10 obtained 440 versus original U03 432. The prespecified highest success count selects 0.10. SPL drops from 88.545 to 76.240 and mean length increases from 9.42 to 14.96 m. Use this single prospectively charged development validation with extra moves, keeping policy, weights and threshold fixed.",
+        "variant_id": "memoir-loop6004-e8-author9501-dual_paid_terminal_fork_replay_v1_sr_priority-20261204",
+        "access_id": "SR2-20261204-U07",
+        "previous_max_variants": 29,
+        "revised_max_variants": 30,
+        "previous_derived_max_accesses": 87,
+        "revised_derived_max_accesses": 90,
+        "usage_before_revision": {
+          "pilot_accesses": 44,
+          "pilot_variants": 29
+        },
+        "ledger_before_revision_sha256": "1d10eba70ddf2f6d5e072cc13257e41f71b731995819d250d8ff94acd9f6a568",
+        "study_before_revision_file_sha256": "b6eb3dd8166e0ce08da36e7da19ff74bfaa5f88f153356435222d7f315f9c3e7",
+        "method_file_sha256": "635a9459b0e23d2af6c7618f619f8eec458121047794d667037c4747f0481f19",
+        "new_authorized_attempts": 1,
+        "scope": "One prospective full seed-zero val_unseen run for the single frozen selected U07. No threshold search, retries, second variant or additional seed. All previous charges persist."
+      },
+      {
+        "id": "memoir-sr2-spl-floor-20261204",
+        "local_date": "2026-12-04",
+        "authorization_basis": "User requested continued val_unseen SR optimization with the added 3% SPL-loss constraint. One newly selected, prospective full evaluation after train_dev selection.",
+        "evidence": "Fixed train_dev discovery selection by SR conditional on SPL >= 85.889081. Winner n2: 435/477 successes, SPL 89.201489; see SHA-bound membership and paired records.",
+        "variant_id": "memoir-loop-tssm-splguard-native_world_replica_probability_mean_v1-20261204",
+        "access_id": "SR2-20261204-U08",
+        "previous_max_variants": 30,
+        "revised_max_variants": 31,
+        "previous_derived_max_accesses": 90,
+        "revised_derived_max_accesses": 93,
+        "usage_before_revision": {
+          "pilot_accesses": 45,
+          "pilot_variants": 30
+        },
+        "ledger_before_revision_sha256": "ecdd27e27c3fdb2613ee85a6b03d2cb7f91f05fe85bcb8bc8cafc67567715993",
+        "study_before_revision_file_sha256": "167e1072e246331170ba299fa922b71a47a1efa4298c923693e6ec3562b57f87",
+        "method_file_sha256": "5c0bef997aaa57561ba89c98c26fb475d4255cf03e03335f826d1f16c78a9222",
+        "new_authorized_attempts": 1,
+        "scope": "One prospective full seed-zero val_unseen run for the single frozen selected U08. No threshold search, retries, second variant or additional seed. All previous charges persist."
+      }
+    ],
+    "pilot_max_variants": 31,
     "pilot_seed": 0,
     "variant_definition": "method/objective/hyperparameter configuration; changed configuration gets a new ID; every checkpoint evaluation is a separate recorded access",
     "pilot_checkpoint_evaluations_per_variant": 3,
     "access_logging": "record each evaluation and new result-driven diagnostic analysis with purpose, config/checkpoint hashes, split and subset IDs, metrics, cost, and decision",
     "access_ledger_target": "outputs/study-20261003/val-unseen-access-ledger.jsonl",
-    "access_ledger_status": "Standalone append-only ledger implemented and tested; existing V0001 imported read-only and counts as 1 of 12 pilot variants; evaluation-launch integration pending before method training.",
+    "access_ledger_status": "Standalone append-only ledger implemented and tested; existing V0001 imported read-only and counts as one pilot variant.",
     "budget_revision_policy": "document evidence and revised limits before additional variants; never erase previous accesses",
     "confirmatory_validation": "freeze method and core ablation list, then report seeds 0/1/2 on full val_unseen under a separately recorded budget",
     "final_test_candidate": "test_unseen",
@@ -75,7 +1631,200 @@
     "test_submission_review_required": true,
     "test_unavailable_policy": "report validation-development exposure and limits explicitly; do not relabel val_unseen as a blind test",
     "execution_sync_status": "Training pipeline still selects train_dev; official val_unseen selection will use explicit registered accesses, not unbounded per-epoch evaluation.",
-    "pilot_baseline_counts_as_variant": true
+    "pilot_baseline_counts_as_variant": true,
+    "delegated_remote_access_policies": [
+      {
+        "id": "memoir-loop-pretrain-4060-20261128",
+        "variant_id": "memoir-loop-r2-pretrain-author-policy-unseen-sr-20261128",
+        "method_config": "configs/memoir_loop_pretrain_4060_20261128.json",
+        "method_file_sha256": "9fa6c75757aaffc1ed77f966882258ea448c087e6f00701ab1d36a6a7ccdf84b",
+        "writer_domain": "laptop-wsl local mirrored append-only journal; exclusive to this frozen run",
+        "max_full_val_unseen_attempts": 5,
+        "planned_slots": [
+          {
+            "ordinal": 1,
+            "planned_access_id": "LP20261128-01",
+            "step": 1000,
+            "status": "planned_not_accessed"
+          },
+          {
+            "ordinal": 2,
+            "planned_access_id": "LP20261128-02",
+            "step": 2000,
+            "status": "planned_not_accessed"
+          },
+          {
+            "ordinal": 3,
+            "planned_access_id": "LP20261128-03",
+            "step": 3000,
+            "status": "planned_not_accessed"
+          },
+          {
+            "ordinal": 4,
+            "planned_access_id": "LP20261128-04",
+            "step": 4000,
+            "status": "planned_not_accessed"
+          },
+          {
+            "ordinal": 5,
+            "planned_access_id": "LP20261128-05",
+            "step": 5000,
+            "status": "planned_not_accessed"
+          }
+        ],
+        "split": "val_unseen",
+        "subset": false,
+        "expected_episodes": 2349,
+        "seed": 0,
+        "parameter_fitting_split": "full_train",
+        "label_use": "evaluation",
+        "selection": "maximize sr; exact ties retain earlier checkpoint",
+        "runtime_binding": "Before inference, the remote started event binds frozen protocol SHA, actual complete snapshot ID/state SHA, frozen-base SHA, author donor SHA, training identity SHA, integrated source manifest and asset hashes. Slot declarations do not fabricate future checkpoint digests.",
+        "failed_or_interrupted_attempts_consume_budget": true,
+        "no_replay_of_started_access": true,
+        "completed_report_recovery_without_reinference_allowed": true,
+        "no_mac_dependency": true,
+        "legacy_ledger_snapshot_sha256": "6910361f26e168030c3aea48784dd03564ed01ce970d49bfae1faf59a0f0633d",
+        "charged_existing_accesses": 28,
+        "new_reserved_accesses": 5,
+        "new_variant_total_limit": 5,
+        "ordinary_per_variant_limit_unchanged": 3,
+        "reconciliation": "Append exact remote registrations and terminal outcomes to the canonical existing ledger after validating all immutable remote journal/report SHA and preventing duplicate imports. Preserve remote start timestamps and register before the observed inference time. For every actual request first pin fixed_full_train_ir2r_diagnostics; for actual ordinal 4/5 also pin single_extra_pilot_accesses. No future placeholder digest, no deletion or rewriting of legacy ledger rows. Import is accounting and never reruns evaluation. Other new budget allocations must include these 5 reserved slots until reconciled.",
+        "legacy_run_policy": "Old hybrid fulltrain remains stopped. Its pending V0013 and FT20261126-01 remain charged; its unused authorization is not borrowed or reset."
+      },
+      {
+        "id": "memoir-loop-author-ir2r-20261129",
+        "variant_id": "memoir-loop-author9501-wm3000-fulltrain-ir2r-10000-4060-20261129",
+        "method_config": "configs/memoir_loop_author_ir2r_4060_20261129.json",
+        "method_file_sha256": "e9b8327d16217b341f38bfc8dc629f9f9442cfd4d8b33f8afce2405e5b5ddb33",
+        "policy": "configs/memoir_loop_author_ir2r_access_20261129.json",
+        "policy_file_sha256": "29a9a853d9d5a437cd6ea6136f431b239fd2d7bcbee7b92994d0ef8dcd9536d3",
+        "writer_domain": "laptop-wsl actual mirrored registrations; offline import to canonical Mac ledger",
+        "max_full_val_unseen_attempts": 19,
+        "new_reserved_accesses": 19,
+        "access_id_prefix": "LFT20261129-",
+        "thresholds": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500,
+          4000,
+          4500,
+          5000,
+          5500,
+          6000,
+          6500,
+          7000,
+          7500,
+          8000,
+          8500,
+          9000,
+          9500,
+          10000
+        ],
+        "selection": "maximize SR; exact ties retain earliest checkpoint",
+        "failed_or_interrupted_attempts_consume_budget": true,
+        "no_replay_of_started_access": true,
+        "no_mac_dependency": true
+      },
+      {
+        "id": "memoir-loop-stop-fulltrain-20261203",
+        "variant_id": "memoir-loop6004-fulltrain-stop-residual-20261203",
+        "policy": "outputs/memoir-loop-stop-20261203/access/policy.json",
+        "policy_file_sha256": "6b1589a91d296183ed1a39d8f64f65535bf08522f41aa9e9b20d9167e86ce065",
+        "max_full_val_unseen_attempts": 1,
+        "new_reserved_accesses": 1,
+        "access_id": "STOP20261203-U01",
+        "writer_domain": "laptop-wsl actual weights and code; reconcile canonical Mac ledger",
+        "selection": "Final predetermined epoch, no validation-based tuning or checkpoint selection.",
+        "failed_or_interrupted_attempts_consume_budget": true
+      },
+      {
+        "id": "memoir-loop-stop-e16-20261203",
+        "variant_id": "memoir-loop6004-fulltrain-stop-residual-e16-20261203",
+        "policy": "outputs/memoir-loop-stop-e16-20261203/access/policy.json",
+        "policy_file_sha256": "e985e2c0b5bb7e75a04172e62d6bfa04ca97589de42cab886e80e684fef88436",
+        "max_full_val_unseen_attempts": 1,
+        "new_reserved_accesses": 1,
+        "access_id": "STOP20261203-U02",
+        "writer_domain": "laptop-wsl actual weights and code; reconcile canonical Mac ledger",
+        "selection": "Predetermined epoch 16 after eight more epochs with frozen training protocol; one seed-0 trial. Compare to the completed epoch-8 run and preserve both results.",
+        "failed_or_interrupted_attempts_consume_budget": true
+      },
+      {
+        "id": "u08-4060-val-unseen-throughput-20261205",
+        "policy": "configs/memoir_u08_speed_4060_20261205.json",
+        "policy_file_sha256": "a5640d27f1c50aa89004ae57558e40a59d3c10f48012af4c7007c772dc0a9b1c",
+        "max_new_subset_attempts": 33,
+        "max_new_full_attempts": 4,
+        "new_reserved_accesses": 37,
+        "writer_domain": "laptop-wsl speed study exclusive-create JSON receipts; reconcile original UTC into Mac",
+        "selection": "Full batch 4 and 8 after their successful panels. After all 33 panels reach a terminal state, full run at the successful batch with the lowest complete.elapsed_seconds, tie broken by smaller batch, plus the largest successful batch. Reuse original seed 0 for batch 2 and any previous fixed full run for 4 or 8. No extra full run.",
+        "failed_or_interrupted_attempts_consume_budget": true,
+        "status": "closed",
+        "actual_charged_access_ids": [
+          "U08SPD-20261205-P02"
+        ],
+        "remaining_reserved_accesses": 0,
+        "closure_reason": "First run failed prior to dataset load; user requested one full run after 33 timing panels."
+      },
+      {
+        "id": "u08-4060-val-unseen-throughput-r2-20261205",
+        "policy": "configs/memoir_u08_speed_4060_r2_20261205.json",
+        "policy_file_sha256": "efb672e0928eb4abb6df5fca8767bd396b774b785946a7147d01d258859cd573",
+        "max_new_subset_attempts": 33,
+        "max_new_full_attempts": 1,
+        "new_reserved_accesses": 34,
+        "writer_domain": "laptop-wsl speed study exclusive-create JSON receipts; reconcile original UTC into Mac",
+        "selection": "After all 33 timing panels have terminal outcomes, run the full 2349 instructions exactly once at the successful panel batch with the smallest complete.elapsed_seconds, smaller batch wins exact ties. Always execute the measured winner, including batch 2. Historical batch 2 timings are a contextual reference only.",
+        "failed_or_interrupted_attempts_consume_budget": true,
+        "status": "closed",
+        "actual_charged_access_ids": [
+          "U08SPD2-20261205-P01",
+          "U08SPD2-20261205-P02",
+          "U08SPD2-20261205-P03",
+          "U08SPD2-20261205-P04",
+          "U08SPD2-20261205-P05"
+        ],
+        "remaining_reserved_accesses": 0,
+        "closure_reason": "User narrowed timing to batch 1,2,4,8,16,32. Previous batch 5 stopped by SIGTERM. Reuse audited 1,2,4 and retain 3 outside comparison."
+      },
+      {
+        "id": "u08-4060-val-unseen-throughput-r3-20261205",
+        "policy": "configs/memoir_u08_speed_4060_r3_20261205.json",
+        "policy_file_sha256": "67bd4e9a29bc8ed89ea2d372fe416f263b19a57d6ad1d07e88cecd30ea26c923",
+        "max_new_subset_attempts": 3,
+        "max_new_full_attempts": 1,
+        "new_reserved_accesses": 4,
+        "writer_domain": "laptop-wsl speed study exclusive-create JSON receipts; reconcile original UTC into Mac",
+        "selection": "Use the audited R2 panels 1, 2 and 4, time new panels 8,16,32 on the same 198 members. After all three new panels reach terminal outcomes, run the full 2349 instructions exactly once at the successful panel batch with the smallest complete.elapsed_seconds, smaller batch wins exact ties. Always execute the measured winner, including batch 2. Historical batch 2 timings are a contextual reference only.",
+        "failed_or_interrupted_attempts_consume_budget": true
+      }
+    ],
+    "delegated_remote_access_reconciliations": [
+      {
+        "id": "memoir-loop-first-five-reconciliation-20261129",
+        "authorization_id": "memoir-loop-pretrain-4060-20261128",
+        "remote_protocol_sha256": "515985c12a01fa10a21e6f87f10b0cbc195f8b26931e990d8fe66e57f612366c",
+        "training_identity_sha256": "65f663b660efaf3547e8d84fe56f9dadebe677532ea39fad070c82efbc48fee3",
+        "code_manifest_sha256": "838524b7947083ea2708ee36c12793aa1aa3533189d4e951673e812d5e99c275",
+        "method_file_sha256": "9fa6c75757aaffc1ed77f966882258ea448c087e6f00701ab1d36a6a7ccdf84b",
+        "imported_utc": "2026-11-28T17:53:32.919927+00:00",
+        "access_ids": [
+          "LP20261128-01",
+          "LP20261128-02",
+          "LP20261128-03",
+          "LP20261128-04",
+          "LP20261128-05"
+        ],
+        "proof_root": "outputs/memoir-loop-best3000-retest-20261129/previous-five-remote-journal",
+        "ledger_prefix_before_sha256": "6910361f26e168030c3aea48784dd03564ed01ce970d49bfae1faf59a0f0633d",
+        "accounting_only_no_inference": true,
+        "existing_bytes_preserved": true
+      }
+    ]
   },
   "primary_hypothesis": "Different source observations of an unvisited candidate contain useful decision information lost by mean aggregation; arrival-based supervision provides an incremental, deployable benefit beyond source attention trained with navigation labels.",
   "known_risks": [

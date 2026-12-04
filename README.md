@@ -1,5 +1,7 @@
 # 低算力视觉语言导航：小论文研究与实验工程
 
+Memoir U08 在 RTX 4060 上完成了不同推理 batch 的精度与速度对照，以及沿用历史 batch 4 的 `val_seen` 三种子评测。[最新评测结果](results/memoir/20261205-u08-evaluation/README.md) · [模型代码与复现方法](repro/memoir-u08/README.md)
+
 ## 开发与运行
 
 源码仓库：[BabyDrangoner/duet-vln](https://github.com/BabyDrangoner/duet-vln)。从 2026-10-06 起，实验迁移到局域网机器的 WSL，环境准备和启动命令见 [WSL 运行手册](docs/wsl.md)。后续运行使用 Git 提交标识，数据和模型按固定 SHA 下载到被忽略的 `datasets/`。

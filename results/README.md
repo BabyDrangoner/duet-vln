@@ -1,5 +1,14 @@
 # 随 Git 保存的实验证据
 
+## Memoir U08 导航评测
+
+- [本轮结果总览](memoir/20261205-u08-evaluation/README.md)集中列出模型、split、batch、评测种子和完整评测结果。
+- 在 4060 上以 batch 4 评测 val_seen 三个种子。[三种子明细](memoir/20261205-u08-b4-val-seen/README.md) · [相同 batch 的历史 Table II](memoir/20261130-table-ii-multiseed/table-ii.md)
+- val_unseen 的 batch 8 从六种 batch 的同指令测速中选出，完整 2,349 条耗时 45.69 分钟。[吞吐与显存](memoir/20261205-u08-4060-throughput/README.md) · [成功率、SPL 与逐指令对照](memoir/20261205-u08-batch-quality/README.md)
+- [U08 方法与选模](memoir/20261204-spl-constrained-validation/README.md) · [val_unseen batch 2 三个种子](memoir/20261204-u08-batch-seed/README.md) · [代码与 WSL 复现](../repro/memoir-u08/README.md)
+
+## 已有项目实验
+
 - [WSL 迁移验收](wsl/20261006/README.md)：环境、离线导航、GPU 强制终止后的精确续训和持久目录备份均通过。
 - [E2 完整闭环报告](e2/loop-report.json)：训练、选模与完整导航结果，未超过 DUET。
 - [E3 完成决定](e3/completion-decision.json)、[机会统计](e3/opportunity-feasibility.json)、[目标定义](e3/target-feasibility.json)：128 条训练侧原指令的分支实验，尚未训练 E3 模型。

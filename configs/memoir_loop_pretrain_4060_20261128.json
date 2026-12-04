@@ -1,0 +1,204 @@
+{
+  "schema": "memoir-loop-pretrain-4060-study-v1",
+  "experiment_id": "memoir-loop-pretrain-4060-20261128",
+  "variant_id": "memoir-loop-r2-pretrain-author-policy-unseen-sr-20261128",
+  "authorization": {
+    "user_request": "在4060上续训loop模型的预训练；不等Mac检查或备份；替换作者原模型世界模型，阶段性val_unseen，以SR选优。",
+    "confirmed_steps": [
+      1000,
+      2000,
+      3000,
+      4000,
+      5000
+    ],
+    "max_full_val_unseen_attempts": 5,
+    "planned_slots": [
+      {
+        "ordinal": 1,
+        "planned_access_id": "LP20261128-01",
+        "step": 1000,
+        "status": "planned_not_accessed"
+      },
+      {
+        "ordinal": 2,
+        "planned_access_id": "LP20261128-02",
+        "step": 2000,
+        "status": "planned_not_accessed"
+      },
+      {
+        "ordinal": 3,
+        "planned_access_id": "LP20261128-03",
+        "step": 3000,
+        "status": "planned_not_accessed"
+      },
+      {
+        "ordinal": 4,
+        "planned_access_id": "LP20261128-04",
+        "step": 4000,
+        "status": "planned_not_accessed"
+      },
+      {
+        "ordinal": 5,
+        "planned_access_id": "LP20261128-05",
+        "step": 5000,
+        "status": "planned_not_accessed"
+      }
+    ],
+    "failed_or_interrupted_attempts_consume_budget": true,
+    "automatic_extra_retries": false,
+    "mac_approval_or_backup_required": false
+  },
+  "parent": {
+    "source_commit": "0edd4133e2f433eac9b479e470d9850ec0394f2c",
+    "local_snapshot_root": "outputs/memoir-loop-pretrain-colab-20261127/mac-backup/step-000000000300-9ac778ba887248c3808c97d24b29a7e1",
+    "step": 300,
+    "identity_canonical_sha256": "03d2e2ea7b99c07c30c323e6b79587afe3ee0ce2361c42937682911ab0f4ffb6",
+    "identity_file_sha256": "8725d76825dcce2255a1b825b76eeb15c7d6350a820ade8a28b3ae0169d0789a",
+    "config_file_sha256": "d9941605c0b68b03a79c2b4381eb28eaee5112eb05aeb7fd993fcd8217c8f41e",
+    "state_sha256": "8b7e81bf6cec1907b243f51b6a66005336bd8bbc95449ecfefbf63d40566a42f",
+    "frozen_base_sha256": "ddf57900a2ef39121a6ed97a61185603b2f04d968b183ac5cfad47a58ad5dd08"
+  },
+  "training": {
+    "stage": "pretraining_only",
+    "strict_resume": true,
+    "optimizer_scheduler_rng_sampler_preserved": true,
+    "posttraining_updates": 0,
+    "frozen": "all non-world-model parameters including navigation policy and encoders",
+    "trainable_prefixes": [
+      "lang_init.",
+      "prior.",
+      "posterior.",
+      "to_vis_embed.",
+      "to_reward.",
+      "obs_transform."
+    ],
+    "original_runtime_config": {
+      "experiment": "memoir-loop-pretrain-smoke-20261127",
+      "author_revision": "4fb5ed6685645065b5cf637b6b2239183471c856",
+      "seed": 0,
+      "d_model": 768,
+      "layers": 4,
+      "d_state": 16,
+      "headdim": 64,
+      "drama_dropout": 0.1,
+      "steps": 5000,
+      "batch_size": 32,
+      "microbatch": 2,
+      "pano_batch_size": 32,
+      "overshoot_horizon": 5,
+      "reward_weight": 0.1,
+      "visual_weight": 1.0,
+      "kl_weight": 2.0,
+      "overshoot_kl_weight": 2.0,
+      "lr": 5e-05,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "adam_eps": 1e-06,
+      "grad_clip": 5.0,
+      "weight_decay": 0.01,
+      "warmup_steps": 100,
+      "save_every": 100,
+      "min_free_gib": 4,
+      "numerics": {
+        "deterministic_algorithms": true,
+        "cudnn_deterministic": true,
+        "cudnn_benchmark": false,
+        "matmul_tf32": false,
+        "cudnn_tf32": false,
+        "cublas_workspace_config": ":4096:8"
+      },
+      "required_sha256": {
+        "annotations/R2R_train_enc.json": "7745f32c24e40b75107c11593ec768eb2b26a5ab784675346abef3c9edf46d5c",
+        "annotations/pretrain_map/R2R_prevalent_aug_train_enc.jsonl": "2301831f7e835737b4621b831aadce7002ec6613a6ee22061abafba2e5b8f4b6",
+        "annotations/scanvp_candview_relangles.json": "cead28ce0d9b248766c5295338e0809eeedfec499b1eafd39e15e63609394d14",
+        "features/clip_vit-b16_mp3d_hm3d_gibson.hdf5": "35b6e1658f2283df15caa8b01e5f2be32ff59f9cc314721fceafbf88dec4b983",
+        "pretrained/grduet_tssm_dropout.pt": "871db1c876fd8d1e18f63236204675b2642de50eb708f10d8454f2542d446e5d"
+      },
+      "world_model_backend": "drama_mamba2_temporal_loop",
+      "loop_iterations": 2
+    },
+    "parameter_fitting_split": "full_train",
+    "data_semantics": "Original full R2R training pool plus PREVALENT augmented training pool; no validation trajectories used for gradient fitting. A 5000-update budget does not guarantee visiting every row."
+  },
+  "navigation_evaluation": {
+    "protocol": "author IR2R full val_unseen; development/model selection, not official blind test",
+    "split": "val_unseen",
+    "expected_instructions": 2349,
+    "seed": 0,
+    "look_ahead_steps": 5,
+    "max_pairs": 10,
+    "batch_size": 4,
+    "max_action_len": 15,
+    "evaluate_val_seen": false,
+    "initial_step_300_evaluation": false,
+    "final_best_rerun": false,
+    "selection_metric": "sr",
+    "selection_direction": "maximize",
+    "ties": "keep earlier checkpoint",
+    "navigation_policy_donor": {
+      "stage": "author_released_ir2r",
+      "epoch": 9501,
+      "sha256": "8c91d263e806ca0e478fdb13d0a8489576fd3d4bd82d313de277e87c6dcb109d",
+      "local_path": "outputs/memoir-sap-delta-20261104/immutable-base/8c91d263e806ca0e478fdb13d0a8489576fd3d4bd82d313de277e87c6dcb109d.pt",
+      "bytes": 1089484253
+    },
+    "world_model_donor": "each exact resumed pure-pretraining checkpoint; all six world-model prefixes",
+    "must_preserve_author_non_world_tensors_exactly": true,
+    "strict_composed_model_load": true,
+    "asset_sha256": {
+      "R2R/annotations/R2R_val_unseen_enc.json": "840569867584004223e57f196c3d6e72a3081317e5fffd338dccbea21d29f0b3"
+    },
+    "asset_full_manifest_reference": "outputs/memoir-author-nav-pretrain-world-20261124/method.json"
+  },
+  "storage": {
+    "execution_host": "laptop-wsl RTX 4060 Laptop GPU 8 GiB",
+    "run_mount": {
+      "target": "/home/xxl/memoir-full-20261119",
+      "source": "/dev/loop1",
+      "filesystem": "ext4",
+      "uuid": "3024dec0-8622-4c83-ad8e-fa61e607354f",
+      "min_free_gib": 4
+    },
+    "backup_mount": {
+      "target": "/home/xxl/memoir-disk-20261116",
+      "source": "/dev/loop0",
+      "filesystem": "ext4",
+      "uuid": "4fe534c0-abc5-4d01-98ac-7595f277cd6f",
+      "min_free_gib": 4
+    },
+    "host_volume": {
+      "target": "/mnt/g",
+      "source": "G:\\",
+      "filesystem": "9p",
+      "min_free_gib": 4
+    },
+    "distinct_filesystems_same_physical_host_volume": true,
+    "autonomous_remote_sha_readback_required": true,
+    "mac_checks_or_backup_prerequisite": false,
+    "clean_only_current_run_obsolete_checkpoints_after_remote_backup_readback": true,
+    "retain_parent_latest_best_and_all_evaluation_evidence": true
+  },
+  "execution_freeze": {
+    "freeze_before_launch": [
+      "integrated source commit and source-file SHA manifest",
+      "runtime config SHA",
+      "pipeline protocol SHA",
+      "storage contract SHA",
+      "author donor SHA",
+      "parent snapshot identity and SHA",
+      "asset SHA manifest"
+    ],
+    "future_checkpoint_sha": "bound from actual complete snapshot before each remote started record; never fabricated in planned slots"
+  },
+  "legacy_experiment": {
+    "id": "memoir-hybrid-fulltrain-4060-20261127",
+    "must_remain_stopped": true,
+    "stop_evidence": "outputs/memoir-hybrid-fulltrain-4060-20261127/user-stop-20261128.json",
+    "stop_evidence_sha256": "c8e5862b45a8019575781d28fd139403b96753c9632f7d7904c729a6fc4fdefc",
+    "latest_step": 2501,
+    "pending_eval_started": false,
+    "existing_ledger_and_budget_charges_retained": true
+  }
+}

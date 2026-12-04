@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "study_id": "arrival-evidence-20261003",
+  "category": "diagnostic_analysis",
+  "budget_id": "memoir-full-failure-census-wsl-continuation-20261110",
+  "max_accesses": 8,
+  "max_variants": 7,
+  "max_accesses_per_variant": 2,
+  "seeds": [
+    0
+  ],
+  "splits": [
+    "val_unseen"
+  ],
+  "registered_utc": "2026-11-10T15:33:16.806418+00:00",
+  "reason": "User requests move to persistent WSL192.168.101.6 after Mac shutdown and Colab runtime loss. S0006/S0007 remain charged failures; retain230durable S0006episodes, rerun2119remainingunderS0008. No fitting or method intervention."
+}

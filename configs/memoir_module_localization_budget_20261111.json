@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "study_id": "arrival-evidence-20261003",
+  "category": "diagnostic_analysis",
+  "budget_id": "memoir-offline-module-localization-20261111",
+  "max_accesses": 9,
+  "max_variants": 8,
+  "max_accesses_per_variant": 2,
+  "seeds": [
+    0
+  ],
+  "splits": [
+    "val_unseen"
+  ],
+  "registered_utc": "2026-11-11T05:08:14.696980+00:00",
+  "reason": "Userrequests deeperbranch/module inference-state localization for all522failure cases. Newregisteredoffline analysis of existing2349immutabletraces only; noGPUreplay, fitting, thresholdselection, or closedloopintervention. Preserveallpriorbudgetusage."
+}

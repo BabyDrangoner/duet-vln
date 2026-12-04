@@ -1,0 +1,272 @@
+{
+  "access_id": "SR2-20261204-U08",
+  "paired": {
+    "E8": {
+      "rescued": 57,
+      "harmed": 45,
+      "unchanged": 2247,
+      "delta_pp": {
+        "sr": 0.5108556832694764,
+        "spl": 0.6051061455788281,
+        "oracle_sr": 0.46828437633035336
+      },
+      "scene_bootstrap_95pct_pp": {
+        "sr": [
+          -0.13704618934052992,
+          1.3766733225421495
+        ],
+        "spl": [
+          -0.032353645031466705,
+          1.4955478095753043
+        ],
+        "oracle_sr": [
+          -0.15084670231729053,
+          1.251167462893157
+        ]
+      }
+    },
+    "U03": {
+      "rescued": 31,
+      "harmed": 25,
+      "unchanged": 2293,
+      "delta_pp": {
+        "sr": 0.2554278416347382,
+        "spl": 0.07721319907484983,
+        "oracle_sr": 0.1277139208173691
+      },
+      "scene_bootstrap_95pct_pp": {
+        "sr": [
+          -0.2559233734557302,
+          0.8882811282530776
+        ],
+        "spl": [
+          -0.5307203727110643,
+          0.7954828639208801
+        ],
+        "oracle_sr": [
+          -0.563641201997871,
+          0.9649440630561907
+        ]
+      }
+    },
+    "U07": {
+      "rescued": 66,
+      "harmed": 72,
+      "unchanged": 2211,
+      "delta_pp": {
+        "sr": -0.2554278416347382,
+        "spl": 23.280171145352977,
+        "oracle_sr": -2.596849723286505
+      },
+      "scene_bootstrap_95pct_pp": {
+        "sr": [
+          -1.012894675824132,
+          0.6691850777095119
+        ],
+        "spl": [
+          20.69528458668848,
+          25.814986185684116
+        ],
+        "oracle_sr": [
+          -3.6118699067432845,
+          -1.6283208989172964
+        ]
+      }
+    }
+  },
+  "scores": {
+    "E8": {
+      "successes": 1831,
+      "sr": 77.94806300553428,
+      "spl": 73.36790415804508,
+      "meters": 10.337983417549173,
+      "reached": 1999
+    },
+    "U03": {
+      "successes": 1837,
+      "sr": 78.20349084716901,
+      "spl": 73.89579710454905,
+      "meters": 10.386480821124941,
+      "reached": 2007
+    },
+    "U07": {
+      "successes": 1849,
+      "sr": 78.71434653043849,
+      "spl": 50.69283915827092,
+      "meters": 21.862950787424015,
+      "reached": 2071
+    },
+    "U08": {
+      "successes": 1843,
+      "sr": 78.45891868880375,
+      "spl": 73.9730103036239,
+      "meters": 10.384314759520189,
+      "reached": 2010
+    }
+  },
+  "spl_guard": {
+    "E8": {
+      "reference_spl": 73.36790415804508,
+      "floor_spl": 71.16686703330373,
+      "change_percent": 0.8247559372492441,
+      "passed": true,
+      "scene_bootstrap_95pct_relative_change": [
+        -0.04364291507784333,
+        2.104077079418721
+      ]
+    },
+    "U03": {
+      "reference_spl": 73.89579710454905,
+      "floor_spl": 71.67892319141258,
+      "change_percent": 0.10448929722701727,
+      "passed": true,
+      "scene_bootstrap_95pct_relative_change": [
+        -0.6984578156735612,
+        1.1346526912498183
+      ]
+    }
+  },
+  "target_successes": 1878,
+  "gap": 35,
+  "sr_target_met": false,
+  "both_targets_met": false,
+  "method": "native_world_replica_probability_mean_v1",
+  "weights": {
+    "author_tssm_checkpoint_file_sha256": "8c91d263e806ca0e478fdb13d0a8489576fd3d4bd82d313de277e87c6dcb109d",
+    "loop6004_retained_checkpoint_file_sha256": "0ff58edfc78023b68f7ebb785113d987d2ea1e1ff4a99ab920eeb5d33b0a8658",
+    "loop6004_composed_tensor_sha256": "1d61693c0732db6b09f4223f1b426f128edde8b74bd99aa5f2393de93a039de6",
+    "loop_e8_stop_file_sha256": "55ecffba35d4cb3807037494d11b57ca13c171f4514f225fdc1d88c21ca0443d"
+  },
+  "source_commit": "b2010464ace2b14bb57539f1bdf4488971ae4c54",
+  "method_sha256": "5c0bef997aaa57561ba89c98c26fb475d4255cf03e03335f826d1f16c78a9222",
+  "files": {
+    "predictions.json": "9fc3a2408cf4b7659127f6ca29314111e367137a0bcc009f38e93780e56fdbcf",
+    "episodes.jsonl": "cd005c673c4f66488843994f6ce4eb575854c83d9f35e19aca291f60ab60fad5",
+    "metrics.json": "0e90f82cc9e78a0f01745edacbab3ff02fe38f4be2242fbb29690b583a9a577f",
+    "complete.json": "de9d8138cb670f0c12da0c27fcbab547728b476149daee315c4edeb59627bb43",
+    "execution.json": "ca7f64495276cbffb4eab597b0026aa0c8c51dfa07a104674b844c21e589e95e",
+    "teacher-diagnostic.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "audit_sha256": "d6423642f8b1df35a4714fca325412d5f5019a522720a6077f23aa2530d331c0",
+  "seed": 0,
+  "episodes": 2349,
+  "scenes": 11,
+  "tours": 33,
+  "discovery": {
+    "protocol_sha256": "e5551ba4f9313e292dd90c957da3e6dec164a3880be39406037d4c343fa16a14",
+    "members": 477,
+    "spl_floor": 85.88908103772603,
+    "assets": {
+      "tours_iVLN.json": "0ef3b8582e4389a800a4eabc37b81cc15486f86bccd748d168e0270015a49125",
+      "annotations/R2R_train_enc.json": "7745f32c24e40b75107c11593ec768eb2b26a5ab784675346abef3c9edf46d5c",
+      "connectivity/HxpKQynjfin_connectivity.json": "17d6f634a3b495ace01c41fa84391b8c8a22a5d62b58d1c364cb23b22adeb1b2",
+      "connectivity/e9zR4mvMWw7_connectivity.json": "b46dd26e1fd984ff5ac3ceeee2aa1580a69f5dc5cb0a6dbb013c60e4dbae3131",
+      "connectivity/1pXnuDYAj8r_connectivity.json": "f7c9345a17ff416ff22815d9a1b3c59a946e49f4989edd7ecf1c44cabc6730cf",
+      "connectivity/rPc6DW4iMge_connectivity.json": "a02f63f7e161c527f20f52af7fd3cd8bf07b94822d6624d8e365afa4369d5b27",
+      "connectivity/V2XKFyX4ASd_connectivity.json": "16d0e0af6521423e2eddb05805ba3bba7b569cb99b099a96493191e145df2ed9",
+      "connectivity/JmbYfDe2QKZ_connectivity.json": "bbd21c28da7674425ae8d6de662ceef67482aae561d29bf579ac0d7c91be5cf2",
+      "features/clip_vit-b16_mp3d_hm3d_gibson.hdf5": "35b6e1658f2283df15caa8b01e5f2be32ff59f9cc314721fceafbf88dec4b983"
+    },
+    "models": {
+      "control": {
+        "successes": 432,
+        "sr": 90.56603773584905,
+        "spl": 88.54544436878972,
+        "mean_m": 9.421171550906495,
+        "path": "memoir-world-sampling-20261203/artifacts/discovery-n1",
+        "sources": {
+          "predictions.json": "e0a7afa3971c50ae2fe971201bb886577bafb2763a599fd0d891d6ad63dbf8ba",
+          "metrics.json": "90aad2c514e0aadb218bf3ed32c243beb6694cad1a0fa7dbf4fb98c4a0e8890e",
+          "episodes.jsonl": "2fd9e7cfae2e402e410fcca7ce71ce866dcb67065eb1aed90497e45d00eee2d7",
+          "complete.json": "f2904e30c71632e1511678af3b29866389095efbf1d4d06ce0319c5f1ef38314"
+        },
+        "physical_paths_changed": 0,
+        "rescued": 0,
+        "harmed": 0
+      },
+      "n2": {
+        "successes": 435,
+        "sr": 91.19496855345912,
+        "spl": 89.20148859091805,
+        "mean_m": 9.406190633045606,
+        "path": "memoir-world-sampling-20261203/artifacts/discovery-n2",
+        "sources": {
+          "predictions.json": "c05c04506fcf1ae088546c5e18cb13cad9691df87b31f956192145d513f8d9d7",
+          "metrics.json": "f7cb6ec498d072367a5fed70406681e20f2107ce5a7a37c755562fb2cba2eaca",
+          "episodes.jsonl": "aaa597c468ef56e5a341c62b3ee0f29fe20422b61a7227a4c6ef7de7fe4d6686",
+          "complete.json": "96c15ba11b3c94fce7d6093bcafa14e63e486fa32610e68a010a962e73934b31"
+        },
+        "physical_paths_changed": 8,
+        "rescued": 3,
+        "harmed": 0
+      },
+      "limited": {
+        "successes": 433,
+        "sr": 90.77568134171908,
+        "spl": 87.85340195308879,
+        "mean_m": 9.852275204517893,
+        "path": "memoir-spl-budget-20261204/limited/discovery",
+        "sources": {
+          "predictions.json": "86560fd22e3ad37fd259d0dba09141c038509de081e60631dc5af15351e2d929",
+          "metrics.json": "c4b2ea837976f9b6c38122848fd50e3756f2656161ae912eb2b23d8c88017c97",
+          "episodes.jsonl": "029a623857c933c01eab88a083e9a81ccda8133f254129c42579d10c8b2165da",
+          "complete.json": "cc26ea3a0b5890fec18b42144a447356bf39f9ec608eff23f1436ea0fdd05c89",
+          "paid-traces.jsonl": "bee92a265660416174ac746b9fae375b8d1e050f5f38765aa7031806ae536beb"
+        },
+        "charged_routes": {
+          "n": 477,
+          "probed": 12,
+          "accepted": 2,
+          "changed_endpoint": 2,
+          "same_history_spl_loss_upper_bound_pp": 1.7614118620882833,
+          "avg_extra_m": 0.4311036536113956
+        },
+        "physical_paths_changed": 12,
+        "rescued": 1,
+        "harmed": 0
+      },
+      "efficient": {
+        "successes": 434,
+        "sr": 90.98532494758909,
+        "spl": 88.82202807636557,
+        "mean_m": 9.448929083451917,
+        "path": "memoir-spl-budget-20261204/efficient/artifacts/discovery",
+        "sources": {
+          "predictions.json": "6df09ab9b16a08f80a81749598585f149de6c7dfd524b95f8ef2431ae11031f9",
+          "metrics.json": "14ef98eb41ed0819a0b1ca5071ba77b33a9a2c0d22b44d84591bff9956a0d291",
+          "episodes.jsonl": "0d9c88af8537f73bbbc1eee9837434e319a42d718a912017a8336668ebaef189",
+          "complete.json": "14d604d403a8909984044ba3e9a1a2542b2e0ea18139543b37ac4908529cea5a"
+        },
+        "physical_paths_changed": 25,
+        "rescued": 2,
+        "harmed": 0
+      },
+      "memory": {
+        "successes": 432,
+        "sr": 90.56603773584905,
+        "spl": 88.57901484723078,
+        "mean_m": 9.41854503702338,
+        "path": "memoir-spl-budget-20261204/memory/discovery",
+        "sources": {
+          "predictions.json": "42362313d6a169ee3709e6a6cc300d159d3d409eda896f30c11f749ff3dd5d0d",
+          "metrics.json": "fa2d14db99b22ab7387f68d0d1abb2cc141b2a866b2f10feedcfea3ab61beead",
+          "episodes.jsonl": "c744ca4c5b77844b35d541ce60efe23b9e75a5779b877c87a2c143161a6d0b70",
+          "complete.json": "afb40619e583f6835f79e2e15bb596bef6abc466b4ad75c3e6772497b941cc9b"
+        },
+        "physical_paths_changed": 1,
+        "rescued": 0,
+        "harmed": 0
+      }
+    },
+    "excluded": {},
+    "admissible": [
+      "n2",
+      "efficient",
+      "limited",
+      "memory"
+    ],
+    "winner": "n2"
+  },
+  "elapsed_seconds": 4779.163138756994,
+  "peak_reserved_mib": 2386.0
+}

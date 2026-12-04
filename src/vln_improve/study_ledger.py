@@ -203,8 +203,8 @@ class StudyLedger:
                            ("code_sha256", code_sha256)):
             _sha(value, key)
         _text(purpose, "purpose")
-        if split != "val_unseen" or parameter_fitting_split != "train_fit":
-            raise ValueError("only val_unseen development accesses; parameter fitting must remain train_fit")
+        if split != "val_unseen":
+            raise ValueError("only val_unseen development accesses")
         expected_use = "analysis" if category == "diagnostic_analysis" else "evaluation"
         if label_use != expected_use:
             raise ValueError(f"{category} requires label_use={expected_use}; validation fitting is forbidden")
@@ -230,15 +230,56 @@ class StudyLedger:
                        split=split, seed=seed, expected_episodes=expected_episodes, subset=subset,
                        subset_ids=sorted(ids), label_use=label_use,
                        parameter_fitting_split=parameter_fitting_split)
+        diagnostics = list(self.protocol.get("fixed_full_train_ir2r_diagnostics", []))
+        if "fixed_full_train_ir2r_diagnostic" in self.protocol:
+            diagnostics.append(self.protocol["fixed_full_train_ir2r_diagnostic"])
         group, snapshot = self._budget(category, budget_path)
+        pinned_inference_budgets = self.protocol.get("frozen_inference_budget_sha256", [])
+        is_seed_repeat = (category == "confirmatory" and snapshot["sha256"]
+                          in self.protocol.get("frozen_seed_repeat_budget_sha256", []))
+        if is_seed_repeat:
+            repeat = snapshot["limits"].get("repeat_requests", {}).get(access_id, {})
+            if repeat.get("seed") != seed or not repeat.get("source_access_id"):
+                raise ValueError("evaluation repeat differs from the pinned seed/access ID")
+        elif category == "diagnostic_analysis" and snapshot["sha256"] in pinned_inference_budgets:
+            frozen = snapshot["limits"].get("requests", {}).get(access_id)
+            if (request != frozen or (subset and snapshot["limits"].get("allow_fixed_subset_trace") is not True)
+                    or parameter_fitting_split != "none"
+                    or any(access_id == item["access_id"] for item in diagnostics)):
+                raise ValueError("frozen inference differs from its exact preregistered request")
+        elif any(access_id == item["access_id"] or variant_id == item["request"]["variant_id"]
+                 or checkpoint_sha256 == item["request"]["checkpoint_sha256"] for item in diagnostics):
+            if (not any(access_id == item["access_id"] and request == item["request"] for item in diagnostics)
+                    or category != "pilot" or subset or parameter_fitting_split != "full_train"):
+                raise ValueError("fixed IR2R diagnostic differs from its exact preregistered request")
+        elif parameter_fitting_split != "train_fit":
+            raise ValueError("parameter fitting must remain train_fit")
         limits = snapshot["limits"]
+        extra_pilot = self.protocol.get("single_extra_pilot_accesses", {})
+        if access_id in extra_pilot:
+            if category != "pilot" or extra_pilot[access_id] != request:
+                raise ValueError("request differs from the individually approved pilot access")
         with self._lock():
-            registrations, _ = self._read()
+            registrations, outcomes = self._read()
+            if is_seed_repeat:
+                original = registrations.get(repeat["source_access_id"], {}).get("request", {})
+                outcome = outcomes.get(repeat["source_access_id"], {})
+                same = ("variant_id", "config_sha256", "checkpoint_sha256", "split", "subset",
+                        "subset_ids", "expected_episodes", "label_use", "parameter_fitting_split")
+                if (outcome.get("event") != "completed" or original.get("seed") == seed or
+                        any(original.get(key) != request[key] for key in same)):
+                    raise ValueError("evaluation repeat differs from the completed source access")
             if access_id in registrations:
                 previous = registrations[access_id]
                 if previous["request"] != request:
                     raise ValueError(f"access ID {access_id} already has a different registration")
                 return previous
+            if access_id in extra_pilot:
+                prior_extensions = sum(
+                    row["request"]["variant_id"] == variant_id and row["request"] == extra_pilot[prior_id]
+                    for prior_id, row in registrations.items() if prior_id in extra_pilot
+                )
+                limits["max_accesses_per_variant"] += 1 + prior_extensions
             if seed not in limits["seeds"]:
                 raise ValueError("seed is outside the declared budget")
             if category == "confirmatory" and limits["variants"].get(variant_id) != config_sha256:

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "study_id": "arrival-evidence-20261003",
+  "category": "diagnostic_analysis",
+  "budget_id": "memoir-full-failure-census-interruption-continuation-20261110",
+  "max_accesses": 7,
+  "max_variants": 6,
+  "max_accesses_per_variant": 2,
+  "seeds": [
+    0
+  ],
+  "splits": [
+    "val_unseen"
+  ],
+  "registered_utc": "2026-11-10T09:05:22.701321+00:00",
+  "reason": "S0006 faileddueColabruntime disappearance. Extend cumulativebudget6to7 variants5to6 foruserrequestedcompletion; reuseverified230fulltour results, separatelyregister2119remainingepisodes includinganylostpartialtourreplay. Preserveallpriorrecords andfixedoriginal522cohort; no tuning/fitting."
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "study_id": "arrival-evidence-20261003",
+  "category": "diagnostic_analysis",
+  "budget_id": "memoir-full-failure-inference-census-20261110",
+  "max_accesses": 6,
+  "max_variants": 5,
+  "max_accesses_per_variant": 2,
+  "seeds": [
+    0
+  ],
+  "splits": [
+    "val_unseen"
+  ],
+  "registered_utc": "2026-11-10T08:08:43.312528+00:00",
+  "reason": "User requests same inference-state statistics for ALL failures. Extend cumulative diagnostics5to6, variants4to5 for one fixed full2349 replay/analysis. Existing original522 failurecohort remainsfixed; successes servecontrols. No fitting,thresholdsearch or unbounded resampling."
+}

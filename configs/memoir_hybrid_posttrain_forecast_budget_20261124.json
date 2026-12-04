@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "study_id": "arrival-evidence-20261003",
+  "category": "diagnostic_analysis",
+  "budget_id": "memoir-hybrid-posttrain-5079-world-forecast-20261124",
+  "max_accesses": 14,
+  "max_variants": 13,
+  "max_accesses_per_variant": 2,
+  "seeds": [0],
+  "splits": ["val_unseen"],
+  "reason": "The user explicitly requested one inference-only seen/unseen 1-, 3- and 5-step forecast diagnostic of the existing hybrid post-trained checkpoint and selected train_dev-best step 5079. Add one diagnostic access and one method variant to the cumulative 13 accesses over 12 variants; preserve all historical usage and existing per-variant limits. No rerun is authorized by this budget.",
+  "access_id": "S0014",
+  "variant_id": "memoir-hybrid-ir2r-world-forecast-20261124",
+  "method_configuration": "configs/memoir_hybrid_posttrain_forecast_20261124.json",
+  "checkpoint_step": 5079,
+  "checkpoint_sha256": "9f7e57e53bb139fefe1ee44225703bd63bc668873eee14f1854c51f08176c8b5",
+  "checkpoint_stage": "IR2R post-training",
+  "parameter_fitting_split": "train_fit",
+  "expected_episodes": 2349,
+  "purpose": "One frozen step-5079 hybrid world-model forecast evaluation on all official unseen instructions, with horizons 1/3/5, seed 0, matched anchors and unchanged scoring; compare descriptively with the archived pretraining and reference predictions. No optimizer, checkpoint selection or validation-driven tuning."
+}

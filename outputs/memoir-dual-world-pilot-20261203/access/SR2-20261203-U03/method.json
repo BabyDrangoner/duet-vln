@@ -1,0 +1,50 @@
+{
+  "access_id": "SR2-20261203-U03",
+  "variant_id": "memoir-loop6004-e8-author9501-fullpolicy-coupled50-20261203",
+  "purpose": "Measure a frozen equal-weight full-policy ensemble on all 2349 val_unseen instructions. A gain of two absolute SR points requires at least 1878 successes versus E8.",
+  "source_commit": "b2010464ace2b14bb57539f1bdf4488971ae4c54",
+  "weights": {
+    "author_tssm_checkpoint_file_sha256": "8c91d263e806ca0e478fdb13d0a8489576fd3d4bd82d313de277e87c6dcb109d",
+    "loop6004_retained_checkpoint_file_sha256": "0ff58edfc78023b68f7ebb785113d987d2ea1e1ff4a99ab920eeb5d33b0a8658",
+    "loop6004_composed_tensor_sha256": "1d61693c0732db6b09f4223f1b426f128edde8b74bd99aa5f2393de93a039de6",
+    "loop_e8_stop_file_sha256": "55ecffba35d4cb3807037494d11b57ca13c171f4514f225fdc1d88c21ca0443d"
+  },
+  "composite_checkpoint_sha256": "c8a1ad600fbdd39821c900d57b584e6f80af6a2833d508f9a82758f162a89a19",
+  "base_tensor_sha256": "1d61693c0732db6b09f4223f1b426f128edde8b74bd99aa5f2393de93a039de6",
+  "adapter_sha256": "55ecffba35d4cb3807037494d11b57ca13c171f4514f225fdc1d88c21ca0443d",
+  "author_scorer_file_sha256": "8c91d263e806ca0e478fdb13d0a8489576fd3d4bd82d313de277e87c6dcb109d",
+  "adapter_local_path": "outputs/memoir-loop-stop-20261203/fit/adapter.pt",
+  "split": "val_unseen",
+  "seed": 0,
+  "horizon": 5,
+  "max_pairs": 10,
+  "batch_size": 2,
+  "episodes": 2349,
+  "alpha": 0.5,
+  "sampling": "native",
+  "criterion": {
+    "reference_access": "STOP20261203-U01",
+    "reference_successes": 1831,
+    "minimum_successes": 1878,
+    "required_gain_pp": 2.0
+  },
+  "prerequisite": {
+    "previous_access": "SR2-20261203-U02",
+    "previous_successes_below": 1878,
+    "smoke_report": "runner/smoke-final.json",
+    "smoke_sha256": "e14c1f7198fc7eb71063bc790138616937fa77bf57befc068adff4cb6530de82"
+  },
+  "action": "Two complete frozen models follow the same physical trajectory while retaining separate model states. Combine aligned action scores including STOP, using equal weights; apply the existing E8 STOP residual only to the Loop model.",
+  "sources": {
+    "runner/run.py": "f0fc43c6891212dfba00ecc8de81c169b377f0486773f78688a94f0117e52cbd",
+    "runner/dual.py": "e74347afbb5b6a36d05ea10f95e967e72a8ea4cff49249572f7385689ab5b795",
+    "access/official.sh": "b2cc29ac742eb53d53b22ef9a1569fac1dc7bef6f4f6f76eb547252a1f753b25",
+    "access/freeze.py": "ba724303932785eab2188a17cceeea77a9be9ed31c2646e5f6c2cdd2a82138d0",
+    "access/register.py": "9612139f8d98d4f789f1919ae206475047e2b427fa77d2c67c5ecb70f11a5d95"
+  },
+  "runner_source_files": {
+    "runner/run.py": "f0fc43c6891212dfba00ecc8de81c169b377f0486773f78688a94f0117e52cbd",
+    "runner/dual.py": "e74347afbb5b6a36d05ea10f95e967e72a8ea4cff49249572f7385689ab5b795"
+  },
+  "output": "official/SR2-20261203-U03"
+}

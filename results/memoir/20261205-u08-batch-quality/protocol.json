@@ -1,0 +1,137 @@
+{
+  "checkpoint_sha256": "c8a1ad600fbdd39821c900d57b584e6f80af6a2833d508f9a82758f162a89a19",
+  "source_commit": "b2010464ace2b14bb57539f1bdf4488971ae4c54",
+  "model_weights": {
+    "author_tssm_checkpoint_file_sha256": "8c91d263e806ca0e478fdb13d0a8489576fd3d4bd82d313de277e87c6dcb109d",
+    "loop6004_retained_checkpoint_file_sha256": "0ff58edfc78023b68f7ebb785113d987d2ea1e1ff4a99ab920eeb5d33b0a8658",
+    "loop6004_composed_tensor_sha256": "1d61693c0732db6b09f4223f1b426f128edde8b74bd99aa5f2393de93a039de6",
+    "loop_e8_stop_file_sha256": "55ecffba35d4cb3807037494d11b57ca13c171f4514f225fdc1d88c21ca0443d"
+  },
+  "method_sha256": "5c0bef997aaa57561ba89c98c26fb475d4255cf03e03335f826d1f16c78a9222",
+  "seed": 0,
+  "secondary_seed": 37591,
+  "horizon": 5,
+  "max_pairs": 10,
+  "sources": [
+    {
+      "id": "SR2-20261204-U08",
+      "batch": 2,
+      "full": true,
+      "folder": "memoir-spl-budget-20261204/full/official/SR2-20261204-U08",
+      "files": {
+        "episodes.jsonl": "cd005c673c4f66488843994f6ce4eb575854c83d9f35e19aca291f60ab60fad5",
+        "metrics.json": "0e90f82cc9e78a0f01745edacbab3ff02fe38f4be2242fbb29690b583a9a577f",
+        "complete.json": "de9d8138cb670f0c12da0c27fcbab547728b476149daee315c4edeb59627bb43",
+        "predictions.json": "9fc3a2408cf4b7659127f6ca29314111e367137a0bcc009f38e93780e56fdbcf"
+      },
+      "outcome_sha256": "a36bb9560d4e8dc96e93a5b1fe2c6f8b181dcb8024b3896170775e3f3d377f5f"
+    },
+    {
+      "id": "U08SPD2-20261205-P01",
+      "batch": 1,
+      "full": false,
+      "folder": "memoir-u08-speed-r2-20261205/official/U08SPD2-20261205-P01",
+      "files": {
+        "episodes.jsonl": "60e4fceeef60ab28fd893d2a10138fd563b604c997b5d82f9fae618a0d57ace1",
+        "metrics.json": "ca681cc6e0a32a148297469c010daea69f6a8bf0b31e725f18d6f1de11339f2c",
+        "complete.json": "65b4e7ad579635b4de3b354fd228499c5156749a7df06148c5845dcd72691695",
+        "predictions.json": "4d4e37c4084e26837c628546848c4ccb059e92c36b51ff86364c42bbdbcee67d"
+      },
+      "outcome_sha256": "41181e3656e9e72033551a252c30f0bd1597f8e61b6a967b9fa7f8e9b63a9f0b"
+    },
+    {
+      "id": "U08SPD2-20261205-P02",
+      "batch": 2,
+      "full": false,
+      "folder": "memoir-u08-speed-r2-20261205/official/U08SPD2-20261205-P02",
+      "files": {
+        "episodes.jsonl": "e9aa8ad0d682aa79cacd5844134df78a701b98b5a0d8f5bc925eba1c057acd77",
+        "metrics.json": "fb642d7bd6a37b7c5a6276db2121b0fe3de70f5df0310cb77e97790735b5bceb",
+        "complete.json": "803524e1e9133cd61ebfb215fad089696a976334292904501eee3fc9eb36b531",
+        "predictions.json": "df39cdc873570b2b963ff7eef00287cb3f39e9e00466800bd1bc8ac300526de5"
+      },
+      "outcome_sha256": "16bb9ce403437e16206a4ad2574649d167d84ad3e48a1d6538ae356d0ad676a0"
+    },
+    {
+      "id": "U08SPD2-20261205-P03",
+      "batch": 3,
+      "full": false,
+      "folder": "memoir-u08-speed-r2-20261205/official/U08SPD2-20261205-P03",
+      "files": {
+        "episodes.jsonl": "5718de2c4debea070329f76e92adcc728f87989e16bce5c9c56325f6005fce92",
+        "metrics.json": "10f63c5d13fc9ed9dd39925a6bd78397e520631ab7f2b279cc2803adfb21577a",
+        "complete.json": "1105ed301de14046fa9c957da5d13ca23b4c7f26d6182298b7d6d918aec487f5",
+        "predictions.json": "9fc267ea87f4fac57f88d3493776ee3d7cfab24790442202d944ca47987d12dc"
+      },
+      "outcome_sha256": "91d124450245d7c8698b229d04f1c696778916e40c8d3d342a9558ac1c459fca"
+    },
+    {
+      "id": "U08SPD2-20261205-P04",
+      "batch": 4,
+      "full": false,
+      "folder": "memoir-u08-speed-r2-20261205/official/U08SPD2-20261205-P04",
+      "files": {
+        "episodes.jsonl": "20416bf14d374ec09a864842dcf7610f579994b1221070ac95cd86a1723f45a6",
+        "metrics.json": "9667cfa046a5b196535e2c9f07210c62356729006e768758fe0bcc2b8b65266e",
+        "complete.json": "cc9543849977f128672a6c338d442d90c0429a9a4e137b6d617cccb397f8bacd",
+        "predictions.json": "afa4a77bd49d190575ed21f03d353088cb7e92cbcd3155f89159232876fd70d2"
+      },
+      "outcome_sha256": "f1c027e8a996884a4e67a959ec8166db0714bb1cfde2fd855169bd92ed28355c"
+    },
+    {
+      "id": "U08SPD3-20261205-P08",
+      "batch": 8,
+      "full": false,
+      "folder": "memoir-u08-speed-r3-20261205/official/U08SPD3-20261205-P08",
+      "files": {
+        "episodes.jsonl": "a9a718bdb756fddac1714c3bce31d001a425f54b75aafb5a9adc0fb21ddf22cf",
+        "metrics.json": "771863399211d749310589cbfc2613bc6773658a5636947236a3a97cabadaaa0",
+        "complete.json": "bd1a01aab99ce7e0b9f5aae3828546421a6e58899354cd5b169feec7dad11075",
+        "predictions.json": "b9fa380fbe6d56c15175ca4a58834bc43b5c73eeb0d1cc97eab041f682a07603"
+      },
+      "outcome_sha256": "5b3c2698f4bd72bf6c8a16bdc863b92f08ee819cafb01602fcf1b383d0d7cdad"
+    },
+    {
+      "id": "U08SPD3-20261205-P16",
+      "batch": 16,
+      "full": false,
+      "folder": "memoir-u08-speed-r3-20261205/official/U08SPD3-20261205-P16",
+      "files": {
+        "episodes.jsonl": "0bbecabab80b8b6bf0772a5c1ce5e697c1192f3341942d7edc0a2c97d4423f6f",
+        "metrics.json": "a23c11566e8758216d6a2b445730940e762435f6f59953f962a9e0797f29a14d",
+        "complete.json": "df2f0fe8c48a6931741ab81dd808abc8ed977a870984ef2a5eb7cfe4a75bf5e9",
+        "predictions.json": "aea4844a310bae8b107ea6a6359fb090aaac26443b154237a4e09e5f28be5dd0"
+      },
+      "outcome_sha256": "b363d602ed6e10106c1a092f4fed3957f95248b18e82f077434f1418b04ebb3d"
+    },
+    {
+      "id": "U08SPD3-20261205-P32",
+      "batch": 32,
+      "full": false,
+      "folder": "memoir-u08-speed-r3-20261205/official/U08SPD3-20261205-P32",
+      "files": {
+        "episodes.jsonl": "c780e3534827edd874d9240f109c402098731cbd750a932527c7f1ef8a039454",
+        "metrics.json": "41eaad760c580b6d1920a9160a8a21f525ffb284862df10869c4c049457dd56e",
+        "complete.json": "65cc22628b6d291483f107b76ddabcdfc80a3a19e45ced5419fed11647a3282f",
+        "predictions.json": "3f1501f5842b65d3304e05607876ee4201d71925e158cbb2d8b70e46e69d325a"
+      },
+      "outcome_sha256": "375eea9da99cf7cec2856b5bcd50c474d9dc1c20e6267ca29a7dd966ec26ce7a"
+    },
+    {
+      "id": "U08SPD3-20261205-F08",
+      "batch": 8,
+      "full": true,
+      "folder": "memoir-u08-speed-r3-20261205/official/U08SPD3-20261205-F08",
+      "files": {
+        "episodes.jsonl": "a8a63077e8eeead879a69c46d6e83008ef56b953c4f00c48dd69adda0aa44dd1",
+        "metrics.json": "3f514ba55e6a7d45f45f1322e263bfbe7a33685059d77384c442224001359f4a",
+        "complete.json": "d31021a2a62579f1b873fcc6d80d0ce392bc5359db8e660cc4f02d4e54c419b0",
+        "predictions.json": "a6da5638e211a60db1e20dd8df2cb998aeeb1bb5a0a842f51f12b807dd317828"
+      },
+      "outcome_sha256": "1b4f42798d7142cf37450a95f1470fe8971ace84bd1c33fe28a9771ee20fb7a1"
+    }
+  ],
+  "tour_metric_helper": "outputs/memoir-author-nav-pretrain-4x768-20261129/tools/recompute_metrics.py",
+  "tour_metric_helper_sha256": "de7f25d14d51184d3db65836dc130d95f6e8cfc30e74bca0f5a91ff2f65a80a8",
+  "analysis": "Paired full batch 8 minus batch 2. Compare aggregate metrics, changed paths and endpoints, successes rescued/lost, and 10000 paired scene bootstrap resamples (seed 0, pooled by instruction). Compare saved 198-member tour-prefix panels, including archival batch 3 separately. Recover Table II tour nDTW from official tour order and saved action segment heads. Use only already saved trajectories and audit-bound original assets. No navigation, fitting or selection."
+}

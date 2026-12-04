@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "study_id": "arrival-evidence-20261003",
+  "category": "confirmatory",
+  "budget_id": "memoir-table2-fixed-eval-seeds-20261130",
+  "reason": "User authorized two new evaluation seeds per fixed Table II experimental row. Report both seen/unseen alongside seed 0. No model fitting, selection or retry.",
+  "max_variants": 7,
+  "max_accesses": 14,
+  "max_accesses_per_variant": 2,
+  "seeds": [
+    1,
+    2
+  ],
+  "splits": [
+    "val_unseen"
+  ],
+  "variants": {
+    "Memoir-Drama-Mamba2-frozen-encoder-20261118": "1002c92e935b7f456ba5a835714fced091342e925c37d1cae7962e405c94e462",
+    "memoir-author-ir2r-pretrain-mamba2-2x512-p10-h5": "f4cd1ae4b0dec7f6a30cd3c119bc175e591b31b331eda8ae8738efddc4f95cbf",
+    "memoir-mamba2-4x768-fulltrain-ir2r-fixed7661-paper-p10": "a69649d7f49aba1fa4790f2b048cee69ce8432dcb8293ceab5f36b31ba5880ae",
+    "memoir-author-ir2r-pretrain-mamba2-4x768-p10-h5": "f4354cc99353e9c4a9e7f7355a8cd18157a0dd7ecdb1e7cc5df9b30e81ab7947",
+    "memoir-hybrid-3mamba2-1attention-trainfit-ir2r-paper-p10": "33dbff0a5aaad4166bcf4ac21ef170d3b323304925468071e85afef2fb83866e",
+    "memoir-author-ir2r-pretrain5000-hybrid-world-p10-h5": "24e802fc1e9fb578dd2542fb842c2a9b9369176ab283837dfa9a13e66eb5283b",
+    "memoir-loop-r2-pretrain-author-policy-unseen-sr-20261128": "9fa6c75757aaffc1ed77f966882258ea448c087e6f00701ab1d36a6a7ccdf84b"
+  },
+  "repeat_requests": {
+    "TII20261130-post2-1": {
+      "source_access_id": "V0011",
+      "seed": 1
+    },
+    "TII20261130-post2-2": {
+      "source_access_id": "V0011",
+      "seed": 2
+    },
+    "TII20261130-pre2-1": {
+      "source_access_id": "M51220261129-U01",
+      "seed": 1
+    },
+    "TII20261130-pre2-2": {
+      "source_access_id": "M51220261129-U01",
+      "seed": 2
+    },
+    "TII20261130-post4-1": {
+      "source_access_id": "V0017",
+      "seed": 1
+    },
+    "TII20261130-post4-2": {
+      "source_access_id": "V0017",
+      "seed": 2
+    },
+    "TII20261130-pre4-1": {
+      "source_access_id": "M76820261129-U01",
+      "seed": 1
+    },
+    "TII20261130-pre4-2": {
+      "source_access_id": "M76820261129-U01",
+      "seed": 2
+    },
+    "TII20261130-posthybrid-1": {
+      "source_access_id": "V0016",
+      "seed": 1
+    },
+    "TII20261130-posthybrid-2": {
+      "source_access_id": "V0016",
+      "seed": 2
+    },
+    "TII20261130-prehybrid-1": {
+      "source_access_id": "V0024",
+      "seed": 1
+    },
+    "TII20261130-prehybrid-2": {
+      "source_access_id": "V0024",
+      "seed": 2
+    },
+    "TII20261130-preloop-1": {
+      "source_access_id": "LPR20261129-U01",
+      "seed": 1
+    },
+    "TII20261130-preloop-2": {
+      "source_access_id": "LPR20261129-U01",
+      "seed": 2
+    }
+  },
+  "models": {
+    "post2": {
+      "checkpoint_sha256": "6bbfec74387b5ef0762c07c39c4b9eb75ac404f24da839c6a0db43e1c5ac9d1e",
+      "config_sha256": "1002c92e935b7f456ba5a835714fced091342e925c37d1cae7962e405c94e462",
+      "variant_id": "Memoir-Drama-Mamba2-frozen-encoder-20261118",
+      "parameter_fitting_split": "train_fit",
+      "seed0_access_id": "V0011",
+      "weights_sha256": "6bbfec74387b5ef0762c07c39c4b9eb75ac404f24da839c6a0db43e1c5ac9d1e"
+    },
+    "pre2": {
+      "checkpoint_sha256": "d03fcadfb5b6e550692a3e060e090626664447569004d4333042127c82bd322f",
+      "config_sha256": "f4cd1ae4b0dec7f6a30cd3c119bc175e591b31b331eda8ae8738efddc4f95cbf",
+      "variant_id": "memoir-author-ir2r-pretrain-mamba2-2x512-p10-h5",
+      "parameter_fitting_split": "train_fit",
+      "seed0_access_id": "M51220261129-U01",
+      "weights_sha256": "d03fcadfb5b6e550692a3e060e090626664447569004d4333042127c82bd322f"
+    },
+    "post4": {
+      "checkpoint_sha256": "a3b8ee13af26a2b0d4d226c1669ea13782b59903cbb6561c5c7a667154734294",
+      "config_sha256": "a69649d7f49aba1fa4790f2b048cee69ce8432dcb8293ceab5f36b31ba5880ae",
+      "variant_id": "memoir-mamba2-4x768-fulltrain-ir2r-fixed7661-paper-p10",
+      "parameter_fitting_split": "full_train",
+      "seed0_access_id": "V0017",
+      "weights_sha256": "a3b8ee13af26a2b0d4d226c1669ea13782b59903cbb6561c5c7a667154734294"
+    },
+    "pre4": {
+      "checkpoint_sha256": "f058b8906e73b3b06769728de1c5d81f555b6b5d2c6185fda26199384a3e7118",
+      "config_sha256": "f4354cc99353e9c4a9e7f7355a8cd18157a0dd7ecdb1e7cc5df9b30e81ab7947",
+      "variant_id": "memoir-author-ir2r-pretrain-mamba2-4x768-p10-h5",
+      "parameter_fitting_split": "full_train",
+      "seed0_access_id": "M76820261129-U01",
+      "weights_sha256": "f058b8906e73b3b06769728de1c5d81f555b6b5d2c6185fda26199384a3e7118"
+    },
+    "posthybrid": {
+      "checkpoint_sha256": "9f7e57e53bb139fefe1ee44225703bd63bc668873eee14f1854c51f08176c8b5",
+      "config_sha256": "33dbff0a5aaad4166bcf4ac21ef170d3b323304925468071e85afef2fb83866e",
+      "variant_id": "memoir-hybrid-3mamba2-1attention-trainfit-ir2r-paper-p10",
+      "parameter_fitting_split": "train_fit",
+      "seed0_access_id": "V0016",
+      "weights_sha256": "9f7e57e53bb139fefe1ee44225703bd63bc668873eee14f1854c51f08176c8b5"
+    },
+    "prehybrid": {
+      "checkpoint_sha256": "09b036200f63860cf0201ae07e76d5d338fd83a0a1f562b4f1f90a49c69c21d1",
+      "config_sha256": "24e802fc1e9fb578dd2542fb842c2a9b9369176ab283837dfa9a13e66eb5283b",
+      "variant_id": "memoir-author-ir2r-pretrain5000-hybrid-world-p10-h5",
+      "parameter_fitting_split": "full_train",
+      "seed0_access_id": "V0024",
+      "weights_sha256": "09b036200f63860cf0201ae07e76d5d338fd83a0a1f562b4f1f90a49c69c21d1"
+    },
+    "preloop": {
+      "checkpoint_sha256": "1befbb108d60925ce46890a66ded185161706565f304a5ef80dad8f86e7178ee",
+      "config_sha256": "9fa6c75757aaffc1ed77f966882258ea448c087e6f00701ab1d36a6a7ccdf84b",
+      "variant_id": "memoir-loop-r2-pretrain-author-policy-unseen-sr-20261128",
+      "parameter_fitting_split": "full_train",
+      "seed0_access_id": "LPR20261129-U01",
+      "weights_sha256": "e623612f9622d6ac521eb2db668975edb7a9a24c159a1456fe2c6edef7525083"
+    }
+  },
+  "seen_per_model": [
+    1,
+    2
+  ],
+  "execution": "One full run per fixed row, evaluation seed and split. A failed or interrupted unseen start consumes the scheduled attempt. Trial means and sample standard deviations use the frozen seed-0, seed-1 and seed-2 scores."
+}

@@ -25,6 +25,8 @@ def main():
     register.add_argument("--expected-episodes", type=int, required=True)
     register.add_argument("--subset-ids", type=Path, help="JSON list of the exact fixed instruction IDs")
     register.add_argument("--label-use", choices=("evaluation", "analysis"), default="evaluation")
+    register.add_argument("--parameter-fitting-split", choices=("train_fit", "full_train", "none"), default="train_fit",
+                          help="use none for a pinned inference-only diagnostic")
     register.add_argument("--budget", type=Path)
     for command in ("complete", "fail"):
         finish = commands.add_parser(command)
@@ -46,7 +48,7 @@ def main():
             code_sha256=args.code_sha256, purpose=args.purpose, split=args.split, seed=args.seed,
             expected_episodes=args.expected_episodes, subset=args.subset_ids is not None,
             subset_ids=json.loads(args.subset_ids.read_text()) if args.subset_ids else None,
-            label_use=args.label_use, budget_path=args.budget)
+            label_use=args.label_use, parameter_fitting_split=args.parameter_fitting_split, budget_path=args.budget)
     elif args.command in {"complete", "fail"}:
         result = ledger.finish(args.access_id, status="completed" if args.command == "complete" else "failed",
                                metrics=json.loads(args.metrics.read_text()) if args.metrics else {},

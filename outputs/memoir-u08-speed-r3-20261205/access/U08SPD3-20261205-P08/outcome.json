@@ -1,0 +1,28 @@
+{
+  "access_id": "U08SPD3-20261205-P08",
+  "registration_sha256": "9147a388c73c16bcd11ea23ba28794cd282102f5ab1c0d1a5367a87d0d8152eb",
+  "status": "completed",
+  "recorded_utc": "2026-12-04T18:59:08.144873+00:00",
+  "resources": {
+    "process_wall_seconds": 168.40309319412336,
+    "gpu": "RTX 4060 Laptop",
+    "batch_size": 8,
+    "peak_reserved_mib": 2620.0,
+    "episodes": 198
+  },
+  "wall_sha256": "f4977927d24531bb6638692620065eac22ec820880aabbd36f8857371828707c",
+  "exit_code": 0,
+  "metrics": {
+    "elapsed_seconds": 158.1421370820608,
+    "throughput_per_minute": 75.12229326858916
+  },
+  "artifacts": {
+    "predictions.json": "b9fa380fbe6d56c15175ca4a58834bc43b5c73eeb0d1cc97eab041f682a07603",
+    "episodes.jsonl": "a9a718bdb756fddac1714c3bce31d001a425f54b75aafb5a9adc0fb21ddf22cf",
+    "metrics.json": "771863399211d749310589cbfc2613bc6773658a5636947236a3a97cabadaaa0",
+    "complete.json": "bd1a01aab99ce7e0b9f5aae3828546421a6e58899354cd5b169feec7dad11075",
+    "speed.json": "1c5864e759c3226d6f5b6a2e61a392616d21e2f0a5092e891c17d6364e65faf8",
+    "execution.json": "0605b5d1e396a677d3fe55a9b6a9844269488bac20733e33a2f16cab83f64934",
+    "teacher-diagnostic.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+}

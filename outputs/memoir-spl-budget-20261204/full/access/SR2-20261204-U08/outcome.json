@@ -1,0 +1,20 @@
+{
+  "access_id": "SR2-20261204-U08",
+  "frozen_config_sha256": "5c0bef997aaa57561ba89c98c26fb475d4255cf03e03335f826d1f16c78a9222",
+  "method_sha256": "d6f1aa4276a0f829908e754f70d4c4e20ed9f7a8d59feb4ab278df59e4dda3ee",
+  "files": {
+    "predictions.json": "9fc3a2408cf4b7659127f6ca29314111e367137a0bcc009f38e93780e56fdbcf",
+    "episodes.jsonl": "cd005c673c4f66488843994f6ce4eb575854c83d9f35e19aca291f60ab60fad5",
+    "metrics.json": "0e90f82cc9e78a0f01745edacbab3ff02fe38f4be2242fbb29690b583a9a577f",
+    "complete.json": "de9d8138cb670f0c12da0c27fcbab547728b476149daee315c4edeb59627bb43",
+    "execution.json": "ca7f64495276cbffb4eab597b0026aa0c8c51dfa07a104674b844c21e589e95e",
+    "teacher-diagnostic.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "metrics": {
+    "sr": 78.45891868880375,
+    "oracle_sr": 85.5683269476373,
+    "spl": 73.9730103036239
+  },
+  "episodes": 2349,
+  "audit_sha256": "d6423642f8b1df35a4714fca325412d5f5019a522720a6077f23aa2530d331c0"
+}

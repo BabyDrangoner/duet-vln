@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "study_id": "arrival-evidence-20261003",
+  "category": "diagnostic_analysis",
+  "budget_id": "u08-saved-batch-quality-20261205",
+  "max_accesses": 29,
+  "max_variants": 27,
+  "max_accesses_per_variant": 2,
+  "seeds": [
+    0
+  ],
+  "splits": [
+    "val_unseen"
+  ],
+  "reason": "User requests paired batch quality analysis from saved U08 outputs; reserve one CPU diagnostic over previously charged evaluations (28 prior accesses, 26 variant IDs).",
+  "requests": {
+    "U08QUAL-20261205-D01": {
+      "category": "diagnostic_analysis",
+      "variant_id": "u08-saved-batch-quality-20261205",
+      "config_sha256": "45bf743d90da4db1def3c745346cd0a973ada03b3886364fb93094ed80fcf72e",
+      "checkpoint_sha256": "c8a1ad600fbdd39821c900d57b584e6f80af6a2833d508f9a82758f162a89a19",
+      "code_sha256": "a84880cf7e893133adad2da51ab53b75b8d5434f2cbf0973431be70cdede0dd0",
+      "purpose": "CPU-only paired quality analysis of previously completed U08 trajectories at different batches; no inference or model selection.",
+      "split": "val_unseen",
+      "seed": 0,
+      "expected_episodes": 2349,
+      "subset": false,
+      "subset_ids": [],
+      "parameter_fitting_split": "none",
+      "label_use": "analysis"
+    }
+  },
+  "protocol": "results/memoir/20261205-u08-batch-quality/protocol.json",
+  "protocol_sha256": "45bf743d90da4db1def3c745346cd0a973ada03b3886364fb93094ed80fcf72e"
+}

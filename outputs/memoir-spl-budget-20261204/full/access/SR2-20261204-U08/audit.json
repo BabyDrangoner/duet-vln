@@ -1,0 +1,192 @@
+{
+  "access_id": "SR2-20261204-U08",
+  "route": {
+    "passed": true,
+    "instructions": 2349,
+    "scenes": 11,
+    "tours": 33,
+    "success": 1843,
+    "reached": 2010,
+    "recomputed_percent": {
+      "sr": 78.45891868880375,
+      "oracle_sr": 85.56832694763729,
+      "spl": 73.9730103036239
+    },
+    "reported_percent": {
+      "sr": 78.45891868880375,
+      "oracle_sr": 85.5683269476373,
+      "spl": 73.9730103036239
+    },
+    "aggregate_delta_pp": {
+      "sr": 0.0,
+      "oracle_sr": -1.4210854715202004e-14,
+      "spl": 0.0
+    },
+    "maximum_absolute_per_episode_difference": {
+      "success": 0.0,
+      "oracle_success": 0.0,
+      "spl": 0.0
+    },
+    "episode_mismatch_count": 0,
+    "mismatches": [],
+    "run": "/Users/xiaolong.xu/Documents/ChatGPT/视觉语言导航--ai托管/outputs/memoir-spl-budget-20261204/full/official/SR2-20261204-U08",
+    "sha256_files": {
+      "predictions.json": "9fc3a2408cf4b7659127f6ca29314111e367137a0bcc009f38e93780e56fdbcf",
+      "episodes.jsonl": "cd005c673c4f66488843994f6ce4eb575854c83d9f35e19aca291f60ab60fad5",
+      "metrics.json": "0e90f82cc9e78a0f01745edacbab3ff02fe38f4be2242fbb29690b583a9a577f",
+      "complete.json": "de9d8138cb670f0c12da0c27fcbab547728b476149daee315c4edeb59627bb43"
+    },
+    "sha256_reference_assets": {
+      "annotations/R2R_val_unseen_enc.json": "840569867584004223e57f196c3d6e72a3081317e5fffd338dccbea21d29f0b3",
+      "tours_iVLN.json": "0ef3b8582e4389a800a4eabc37b81cc15486f86bccd748d168e0270015a49125",
+      "connectivity/pLe4wQe7qrG_connectivity.json": "ae68e194ace32a82a14557ca8dc511df8d8e157bf0809a115f0169c4b6c05dfb",
+      "connectivity/8194nk5LbLH_connectivity.json": "a296581317baf7ef135424ce3fa181ef722f0568d1acaa4a1be41a0ab9028e29",
+      "connectivity/x8F5xyUWy9e_connectivity.json": "86f9ebff3b183d6e31e3efa072b6f2d78317b0e175dc77206ded243bfbf82cd2",
+      "connectivity/Z6MFQCViBuw_connectivity.json": "2c0646677c1042939ee32bf725e98b101334bcd381ac8354277c3c98231e691c",
+      "connectivity/EU6Fwq7SyZv_connectivity.json": "24783fe20e9cad1785097f7c079928df4fa13f62fe57c9f03539b66461fe723b",
+      "connectivity/QUCTc6BB5sX_connectivity.json": "9a981fe276f158d4df3cf9cb11a88eaba14af152608c50d8b1decdd5b0234c07",
+      "connectivity/X7HyMhZNoso_connectivity.json": "b1c40a2686badb0eec29e1f2c1406714a385e7563f3f1abe20e610a548e1cb2a",
+      "connectivity/2azQ1b91cZZ_connectivity.json": "76a3bc8ac818117334a8a31b6adad5ab65947bda27f755bdc478690b171499b8",
+      "connectivity/TbHJrupSAjP_connectivity.json": "a78bdbec967ee368644a940f79fdaeb4a2922e11a477fd08471990a83eaf23f3",
+      "connectivity/oLBMNvg9in8_connectivity.json": "7037419d71cf679fcd7115802c32f4b12caea3d4aea5d2dec7e21ab898ceb09b",
+      "connectivity/zsNo4HB9uLZ_connectivity.json": "2b345bff1411860f5ccbbef079f8ff327c271c8ebc10947771d1cea02699d5a2"
+    },
+    "member_ids_sha256": "c9125d50ace83677c689d4e4687437b16c37b871ab1f35efdc34ea675174b306",
+    "historical_audit_sha256": "de7f25d14d51184d3db65836dc130d95f6e8cfc30e74bca0f5a91ff2f65a80a8",
+    "wrapper_sha256": "ae066278277624df0af1b863eec4feeff91523ec98efff83bb81ab9d3b43982e",
+    "numpy": "1.26.4",
+    "networkx": "3.7",
+    "absolute_tolerance": 1e-08,
+    "definition": "All finalized trajectory segments flattened, geodesic distance <3 m, SPL uses annotated path length."
+  },
+  "paired": {
+    "E8": {
+      "rescued": 57,
+      "harmed": 45,
+      "unchanged": 2247,
+      "delta_pp": {
+        "sr": 0.5108556832694764,
+        "spl": 0.6051061455788281,
+        "oracle_sr": 0.46828437633035336
+      },
+      "scene_bootstrap_95pct_pp": {
+        "sr": [
+          -0.13704618934052992,
+          1.3766733225421495
+        ],
+        "spl": [
+          -0.032353645031466705,
+          1.4955478095753043
+        ],
+        "oracle_sr": [
+          -0.15084670231729053,
+          1.251167462893157
+        ]
+      }
+    },
+    "U03": {
+      "rescued": 31,
+      "harmed": 25,
+      "unchanged": 2293,
+      "delta_pp": {
+        "sr": 0.2554278416347382,
+        "spl": 0.07721319907484983,
+        "oracle_sr": 0.1277139208173691
+      },
+      "scene_bootstrap_95pct_pp": {
+        "sr": [
+          -0.2559233734557302,
+          0.8882811282530776
+        ],
+        "spl": [
+          -0.5307203727110643,
+          0.7954828639208801
+        ],
+        "oracle_sr": [
+          -0.563641201997871,
+          0.9649440630561907
+        ]
+      }
+    },
+    "U07": {
+      "rescued": 66,
+      "harmed": 72,
+      "unchanged": 2211,
+      "delta_pp": {
+        "sr": -0.2554278416347382,
+        "spl": 23.280171145352977,
+        "oracle_sr": -2.596849723286505
+      },
+      "scene_bootstrap_95pct_pp": {
+        "sr": [
+          -1.012894675824132,
+          0.6691850777095119
+        ],
+        "spl": [
+          20.69528458668848,
+          25.814986185684116
+        ],
+        "oracle_sr": [
+          -3.6118699067432845,
+          -1.6283208989172964
+        ]
+      }
+    }
+  },
+  "scores": {
+    "E8": {
+      "successes": 1831,
+      "sr": 77.94806300553428,
+      "spl": 73.36790415804508,
+      "meters": 10.337983417549173,
+      "reached": 1999
+    },
+    "U03": {
+      "successes": 1837,
+      "sr": 78.20349084716901,
+      "spl": 73.89579710454905,
+      "meters": 10.386480821124941,
+      "reached": 2007
+    },
+    "U07": {
+      "successes": 1849,
+      "sr": 78.71434653043849,
+      "spl": 50.69283915827092,
+      "meters": 21.862950787424015,
+      "reached": 2071
+    },
+    "U08": {
+      "successes": 1843,
+      "sr": 78.45891868880375,
+      "spl": 73.9730103036239,
+      "meters": 10.384314759520189,
+      "reached": 2010
+    }
+  },
+  "spl_guard": {
+    "E8": {
+      "reference_spl": 73.36790415804508,
+      "floor_spl": 71.16686703330373,
+      "change_percent": 0.8247559372492441,
+      "passed": true,
+      "scene_bootstrap_95pct_relative_change": [
+        -0.04364291507784333,
+        2.104077079418721
+      ]
+    },
+    "U03": {
+      "reference_spl": 73.89579710454905,
+      "floor_spl": 71.67892319141258,
+      "change_percent": 0.10448929722701727,
+      "passed": true,
+      "scene_bootstrap_95pct_relative_change": [
+        -0.6984578156735612,
+        1.1346526912498183
+      ]
+    }
+  },
+  "target_successes": 1878,
+  "gap": 35,
+  "sr_target_met": false,
+  "both_targets_met": false
+}

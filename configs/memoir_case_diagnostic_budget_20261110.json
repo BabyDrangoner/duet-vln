@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "study_id": "arrival-evidence-20261003",
+  "category": "diagnostic_analysis",
+  "budget_id": "memoir-one-case-passive-trace-20261110",
+  "max_accesses": 5,
+  "max_variants": 4,
+  "max_accesses_per_variant": 2,
+  "seeds": [
+    0
+  ],
+  "splits": [
+    "val_unseen"
+  ],
+  "registered_utc": "2026-11-10T07:23:43.090154+00:00",
+  "reason": "User explicitly requested one selected val_unseen failure inference-state smoke on T4. Extend cumulative diagnostics from3 to5 for one paired observer-off/on protocol, 17 original-order episodes each. No fitting or threshold search; previous budget consumption is retained."
+}

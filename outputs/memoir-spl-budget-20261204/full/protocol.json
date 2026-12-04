@@ -1,0 +1,11 @@
+{
+  "split": "val_unseen",
+  "primary_target": {"baseline":"E8","reference_successes":1831,"episodes":2349,"minimum_successes":1878},
+  "spl_guard": {"relative_loss_max":0.03,"baseline":"U03","also_report":"E8","development_baseline":"U03 on the same panel"},
+  "development_candidates": ["n2","limited","efficient","memory"],
+  "inclusion": "A predeclared variant must have passed its own train-only engineering gate and have a complete 477-member continuous train_dev rollout. The preregistered memory variant may abstain on its frozen train-fit reliability criterion. No-op methods identical to the baseline are excluded.",
+  "selection": "Among deployable candidates satisfying SPL >= 0.97 times the matched U03 value on discovery 477, maximize integer successes then SPL. An exact tie after both fields favors the earlier listed candidate.",
+  "confirmation": "Once the winner is fixed, test it versus U03 on the other 486 train_dev members. Do not change winner based on the result.",
+  "official": "Exactly one prospective seed-zero full navigation, H=5 P=10 batch 2. New variant and SHA are recorded before any official access. No formal threshold sweep or extra seeds.",
+  "evaluation": "Recompute full predictions from annotated routes and connectivity. Include all instructed moves, return costs and failures. Report per-instruction paired rescues/losses, scene bootstrap, both aggregate constraints, actual route length and GPU resources."
+}
